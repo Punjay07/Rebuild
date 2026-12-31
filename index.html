@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F766E" />
-  <title>Recompose Rebuild Yourself — v1.2</title>
+  <title>Recompose Rebuild Yourself — v1.3</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,7 +55,7 @@
         <div class="w-8 h-8 rounded-xl bg-[#0F766E] text-white flex items-center justify-center font-extrabold text-sm shrink-0">R</div>
         <div class="flex items-center gap-1.5 min-w-0">
           <h1 class="text-sm font-extrabold tracking-tight text-[#0F172A] truncate">Recompose Rebuild Yourself</h1>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-[#0F766E] border border-teal-200 shrink-0">v1.2</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-[#0F766E] border border-teal-200 shrink-0">v1.3</span>
         </div>
       </div>
       <button id="btn-quick-sync" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] transition shrink-0">
@@ -68,7 +68,6 @@
   <main class="flex-1 max-w-xl w-full mx-auto px-4 pt-4 pb-24 space-y-4">
     <!-- ==================== TAB 1: TODAY ==================== -->
     <section id="view-today" class="space-y-4">
-      <!-- Google Calendar-Style Month Grid -->
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 shadow-sm space-y-3">
         <div class="flex items-center justify-between gap-2">
           <div class="flex items-center gap-1.5">
@@ -93,7 +92,6 @@
         </div>
       </div>
 
-      <!-- Travel Week Banner (Feb 1–7, 2027) -->
       <div id="travel-banner" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3 text-amber-900 shadow-sm">
         <div class="flex items-start gap-2.5">
           <span class="text-base leading-none mt-0.5">✈️</span>
@@ -104,7 +102,6 @@
         </div>
       </div>
 
-      <!-- Selected Day Action Card -->
       <div id="selected-day-card" class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
@@ -134,10 +131,8 @@
         </div>
       </div>
 
-      <!-- Spacer before End-of-Day Summary -->
-      <div class="pt-6"></div>
+      <div class="pt-4"></div>
 
-      <!-- End-of-Day Summary -->
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-extrabold text-[#0F172A]">End-of-Day Summary</h2>
@@ -175,7 +170,7 @@
     <section id="view-meals" class="hidden space-y-4">
       <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3 text-xs text-[#0F172A] space-y-1">
         <p class="font-bold text-[#0F766E]">Post-Gallbladder &amp; Prep Guardrails</p>
-        <p>Target ~2,800 kcal · ~12–16 g fat/meal · <strong>Plain/sweetened Greek yogurt only</strong> (no regular curd) · Cool 20–30 min before sealing plastic meal-prep boxes (2–3 days max at ≤4°C).</p>
+        <p>Target ~2,800 kcal · ~12–16 g fat/meal · <strong>Plain Greek yogurt only</strong> (no regular curd) · Cool 20–30 min before sealing meal-prep boxes (2–3 days max at ≤4°C).</p>
       </div>
 
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
@@ -205,36 +200,66 @@
       <div id="recipes-list" class="space-y-3"></div>
     </section>
 
-    <!-- ==================== TAB 4: SHOP ==================== -->
+    <!-- ==================== TAB 4: SHOP (UPGRADED v1.3) ==================== -->
     <section id="view-shop" class="hidden space-y-3">
-      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 shadow-sm space-y-3">
+      <!-- Sub-tabs -->
+      <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3 shadow-sm space-y-3">
         <div class="grid grid-cols-3 gap-1.5 bg-[#F8FAFC] p-1 rounded-xl border border-[#E2E8F0]">
-          <button type="button" data-shop-tab="nonveg" class="shop-tab-btn py-2 rounded-lg text-xs font-bold bg-[#0F766E] text-white">Non-Veg Week</button>
-          <button type="button" data-shop-tab="veg" class="shop-tab-btn py-2 rounded-lg text-xs font-bold text-slate-600">Veg Week</button>
-          <button type="button" data-shop-tab="capex" class="shop-tab-btn py-2 rounded-lg text-xs font-bold text-slate-600">CapEx &amp; Pantry</button>
+          <button type="button" data-shop-tab="nonveg" class="shop-tab-btn py-2 px-1 rounded-lg text-[11px] font-bold bg-[#0F766E] text-white leading-tight">Week 1 &amp; 3<br/>(Non-Veg)</button>
+          <button type="button" data-shop-tab="veg" class="shop-tab-btn py-2 px-1 rounded-lg text-[11px] font-bold text-slate-600 leading-tight">Week 2 &amp; 4<br/>(Veg)</button>
+          <button type="button" data-shop-tab="capex" class="shop-tab-btn py-2 px-1 rounded-lg text-[11px] font-bold text-slate-600 leading-tight">CapEx &amp;<br/>Pantry</button>
         </div>
-        <div class="grid grid-cols-3 gap-2 text-center">
-          <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-2">
-            <div class="text-[10px] font-semibold text-slate-500">Expected</div>
-            <div id="shop-expected-total" class="text-sm font-extrabold text-[#0F172A] tabular-nums">₹0</div>
+
+        <!-- Weekly Summary Cards -->
+        <div id="shop-weekly-summary" class="grid grid-cols-3 gap-2 text-center">
+          <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-2.5">
+            <div class="text-[10px] font-semibold text-slate-500">Est. Total (₹)</div>
+            <div id="shop-est-total" class="text-sm font-extrabold text-[#0F172A] tabular-nums">₹0</div>
           </div>
-          <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-2">
-            <div class="text-[10px] font-semibold text-slate-500">Actual</div>
-            <div id="shop-actual-total" class="text-sm font-extrabold text-[#0F766E] tabular-nums">₹0</div>
+          <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-2.5">
+            <div class="text-[10px] font-semibold text-[#0F766E]">Spent / Real (₹)</div>
+            <div id="shop-spent-total" class="text-sm font-extrabold text-[#0F766E] tabular-nums">₹0</div>
           </div>
-          <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-2">
-            <div class="text-[10px] font-semibold text-slate-500">Variance</div>
-            <div id="shop-variance-total" class="text-sm font-extrabold text-slate-700 tabular-nums">₹0</div>
+          <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-2.5">
+            <div class="text-[10px] font-semibold text-[#D97706]">Remaining (₹)</div>
+            <div id="shop-rem-total" class="text-sm font-extrabold text-[#D97706] tabular-nums">₹0</div>
           </div>
         </div>
-        <form id="add-shop-form" class="flex flex-col sm:flex-row gap-2">
-          <input id="shop-item-name" type="text" required placeholder="Add item (e.g., Pears, Kasuri Methi)" class="flex-1 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm" />
-          <input id="shop-item-qty" type="text" placeholder="Qty" class="sm:w-24 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm" />
-          <input id="shop-item-exp" type="number" min="0" step="1" placeholder="Exp ₹" class="sm:w-24 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm tabular-nums" />
-          <button type="submit" class="px-4 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-bold shrink-0">Add</button>
-        </form>
+
+        <!-- CapEx & Pantry Separated Summary Cards -->
+        <div id="shop-capex-summary" class="hidden space-y-2">
+          <div class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] p-2.5 flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-wider text-slate-500">1. Total Setup + Pantry</div>
+              <div class="text-xs font-semibold text-slate-600">Expected <span class="font-bold text-[#0F172A] tabular-nums">₹39,440</span></div>
+            </div>
+            <div class="text-right">
+              <div class="text-[10px] font-semibold text-[#0F766E]">Real So Far</div>
+              <div id="capex-total-real" class="text-base font-extrabold text-[#0F766E] tabular-nums">₹0</div>
+            </div>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <div class="rounded-xl bg-white border border-[#E2E8F0] p-2.5">
+              <div class="text-[10px] font-bold text-slate-500">2. Equipment (CapEx)</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Exp: <strong class="text-[#0F172A] tabular-nums">₹30,700</strong></div>
+              <div class="text-[11px] text-[#0F766E]">Real: <strong id="capex-equip-real" class="tabular-nums">₹0</strong></div>
+            </div>
+            <div class="rounded-xl bg-white border border-[#E2E8F0] p-2.5">
+              <div class="text-[10px] font-bold text-slate-500">3. Pantry &amp; Masalas</div>
+              <div class="text-[11px] text-slate-600 mt-0.5">Exp: <strong class="text-[#0F172A] tabular-nums">₹8,740</strong></div>
+              <div class="text-[11px] text-[#0F766E]">Real: <strong id="capex-pantry-real" class="tabular-nums">₹0</strong></div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Add Custom Item Button (Weekly Lists) -->
+        <div id="shop-custom-bar" class="flex items-center justify-between gap-2 pt-1">
+          <span class="text-[11px] text-slate-500">Track Desired vs. Bought Qty &amp; Real Cost</span>
+          <button id="btn-open-add-shop" type="button" class="px-3 py-1.5 rounded-xl bg-[#0F766E] text-white text-xs font-bold shrink-0">+ Add Custom Item</button>
+        </div>
       </div>
-      <div id="shop-list" class="space-y-2"></div>
+
+      <div id="shop-list" class="space-y-2.5"></div>
     </section>
 
     <!-- ==================== TAB 5: PROFILE ==================== -->
@@ -265,7 +290,6 @@
         <button id="btn-save-profile" type="button" class="w-full py-2.5 rounded-xl bg-[#0F766E] text-white text-xs font-bold">Save Profile</button>
       </div>
 
-      <!-- Q1 & Monthly Adherence Progress -->
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-3">
         <div class="flex items-center justify-between">
           <h2 class="text-sm font-extrabold text-[#0F172A]">Q1 2027 Adherence</h2>
@@ -277,7 +301,6 @@
         <div id="monthly-bars" class="space-y-2 text-xs"></div>
       </div>
 
-      <!-- Weight & Approx Body-Fat Log -->
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-3">
         <h2 class="text-sm font-extrabold text-[#0F172A]">Weight &amp; Approx. Home BF% Log</h2>
         <p class="text-[11px] text-slate-500">Home estimate uses U.S. Navy tape formula (waist &amp; neck in cm) as a directional trend only.</p>
@@ -291,7 +314,6 @@
         <div id="body-logs-list" class="space-y-1.5 text-xs"></div>
       </div>
 
-      <!-- Google Sheets Webhook Sync & JSON Backup -->
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-3">
         <h2 class="text-sm font-extrabold text-[#0F172A]">Google Sheets Webhook &amp; Backup</h2>
         <input id="webhook-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
@@ -328,6 +350,25 @@
       </button>
     </div>
   </nav>
+
+  <!-- Add Custom Shop Item Modal -->
+  <div id="add-shop-modal" class="fixed inset-0 z-50 hidden bg-[#0F172A]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white w-full max-w-md rounded-2xl border border-[#E2E8F0] shadow-xl p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-[#0F172A]">Add Custom Shopping Item</h3>
+        <button id="close-add-shop" type="button" class="text-slate-500 font-bold text-lg px-2">×</button>
+      </div>
+      <form id="add-shop-form" class="space-y-2.5 text-xs">
+        <input id="shop-item-name" type="text" required placeholder="Item name (e.g., Pears)" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm" />
+        <div class="grid grid-cols-2 gap-2">
+          <input id="shop-item-cat" type="text" placeholder="Category (e.g., Fruits)" class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm" />
+          <input id="shop-item-qty" type="text" required placeholder="Desired Qty (e.g., 1 kg)" class="rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm" />
+        </div>
+        <input id="shop-item-est" type="number" min="0" step="1" placeholder="Est. Price (₹)" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm tabular-nums" />
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0F766E] text-white font-bold text-sm">Add to List</button>
+      </form>
+    </div>
+  </div>
 
   <!-- Quick 4-Session Picker Modal -->
   <div id="picker-modal" class="fixed inset-0 z-40 hidden bg-[#0F172A]/60 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -390,16 +431,13 @@
         </div>
         <button id="runner-close" type="button" class="px-2.5 py-1 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-slate-600 font-bold text-sm">✕</button>
       </div>
-
       <div id="runner-diagram" class="rounded-2xl bg-[#F8FAFC] border border-[#E2E8F0] p-3 flex items-center justify-center"></div>
-
       <div class="flex items-center justify-between text-xs bg-[#F8FAFC] border border-[#E2E8F0] rounded-xl px-3 py-2">
         <span id="runner-set-label" class="font-bold text-[#0F172A] tabular-nums">Set 1 / 3</span>
         <span id="runner-target-label" class="font-semibold text-[#0F766E]">10–12 reps</span>
         <span id="runner-active-clock" class="font-bold text-slate-600 tabular-nums">00:00</span>
       </div>
       <p id="runner-cue" class="text-xs text-slate-600 leading-relaxed"></p>
-
       <div id="runner-rest-box" class="hidden rounded-2xl bg-amber-50 border border-amber-300 p-3 text-center space-y-2">
         <div class="text-[11px] font-bold uppercase tracking-wider text-[#D97706]">Coach Rest Timer</div>
         <div id="runner-rest-clock" class="text-3xl font-extrabold text-[#0F172A] tabular-nums">01:00</div>
@@ -409,7 +447,6 @@
           <button id="rest-skip" type="button" class="py-2 rounded-xl bg-[#D97706] text-white text-xs font-bold">Skip Rest</button>
         </div>
       </div>
-
       <div class="grid grid-cols-2 gap-2.5">
         <button id="runner-redo-set" type="button" class="py-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs">Redo Set</button>
         <button id="runner-complete-set" type="button" class="py-3 rounded-xl bg-[#0F766E] text-white font-extrabold text-xs">Complete Set / Next</button>
@@ -434,7 +471,7 @@
         </select>
         <input id="rec-url" type="url" placeholder="Source link (optional)" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm" />
         <textarea id="rec-induction" rows="2" placeholder="Induction steps..." class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm"></textarea>
-        <textarea id="rec-airfryer" rows="2" placeholder="180°C Air Fryer steps..." class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm"></textarea>
+        <textarea id="rec-airfryer" rows="2" placeholder="180°C Air Fryer / Ninja Combi steps..." class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-sm"></textarea>
         <button type="submit" class="w-full py-2.5 rounded-xl bg-[#0F766E] text-white font-bold text-sm">Save Recipe</button>
       </form>
     </div>
@@ -442,55 +479,109 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'recompose_rebuild_v1_2';
+      const STORAGE_KEY = 'recompose_rebuild_v1_3';
 
       const MEAL_TEMPLATES = {
         nonveg: [
-          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 250 ml toned milk + 1 tbsp oats + 1 tsp honey', stretch: 'Same + 1/2 scoop whey (Month 2)' },
-          { id: 'm2', slot: '9:00 AM', title: 'Breakfast', base: '4 egg whites + 1 whole egg scramble + 60 g oats/toast', stretch: '+2 egg whites' },
-          { id: 'm3', slot: '12:30 PM', title: 'Lunch Batch', base: '180 g cooked chicken breast + 200 g rice + broccoli/spinach', stretch: '+50 g cooked chicken breast' },
-          { id: 'm4', slot: '3:30 PM', title: 'Snack', base: '1 apple + 150 g plain/sweetened Greek yogurt + 6 almonds', stretch: '+100 g Greek yogurt or 1 scoop whey' },
-          { id: 'm5', slot: '7:30 PM', title: 'Dinner Batch', base: '160 g chicken breast + 150 g rice/sweet potato + bell peppers', stretch: '+30 g chicken breast' }
+          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 200 ml skim milk + 40 g oats + 100 g Greek yogurt + honey', stretch: 'Same + 1/2 scoop whey (Month 2)' },
+          { id: 'm2', slot: '9:00 AM', title: 'Breakfast', base: '2 whole eggs + 4 egg whites + 100 g Greek yogurt + 1 apple', stretch: '+4 egg whites' },
+          { id: 'm3', slot: '12:30 PM', title: 'Lunch Batch', base: '180 g cooked chicken breast + 90 g raw brown rice + mixed veggies', stretch: '+65 g raw chicken breast' },
+          { id: 'm4', slot: '3:30 PM', title: 'Poha & Yogurt Bowl', base: '70 g poha + 120 g plain Greek yogurt + 1 banana + 15 g peanuts', stretch: '+50 g Greek yogurt' },
+          { id: 'm5', slot: '7:30 PM', title: 'Dinner Batch', base: '160 g chicken breast + 105 g rolled oats (or brown rice) + veggies', stretch: '+65 g raw chicken breast' }
         ],
         veg: [
-          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 250 ml toned milk + 1 tbsp oats + 1 tsp honey', stretch: 'Same + 1/2 scoop whey (Month 2)' },
-          { id: 'm2', slot: '9:00 AM', title: 'Breakfast', base: '60 g masala oats/dalia + 150 g Greek yogurt', stretch: '+50 g Greek yogurt' },
-          { id: 'm3', slot: '12:30 PM', title: 'Lunch Batch', base: '150 g low-fat paneer + 200 g rice + moong dal', stretch: '+60 g low-fat paneer' },
-          { id: 'm4', slot: '3:30 PM', title: 'Snack', base: '1 apple/pear + 150 g Greek yogurt + chia seeds', stretch: '+4 egg whites or 1 scoop whey' },
-          { id: 'm5', slot: '7:30 PM', title: 'Dinner Batch', base: '50 g soya chunks or 120 g paneer + 150 g rice + spinach', stretch: '+40 g paneer' }
+          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 200 ml skim milk + 40 g oats + 100 g Greek yogurt + honey', stretch: 'Same + 1/2 scoop whey (Month 2)' },
+          { id: 'm2', slot: '9:00 AM', title: 'Breakfast', base: '60 g masala oats/poha + 150 g Greek yogurt + 1 apple', stretch: '+50 g Greek yogurt' },
+          { id: 'm3', slot: '12:30 PM', title: 'Lunch Batch', base: '150 g low-fat paneer + 90 g raw rice + moong dal', stretch: '+60 g low-fat paneer' },
+          { id: 'm4', slot: '3:30 PM', title: 'Snack', base: '1 apple/pear + 150 g Greek yogurt + 15 g peanuts', stretch: '+1 scoop whey (Month 2)' },
+          { id: 'm5', slot: '7:30 PM', title: 'Dinner Batch', base: '50 g soya chunks or 120 g paneer + veggies + rice/oats', stretch: '+40 g paneer' }
         ]
       };
 
       const DEFAULT_RECIPES = [
-        { id: 'r1', title: 'Lemon-Pepper Herb Chicken', cat: 'Chicken', url: '', induction: 'Marinate 1 kg breast with 100 g Greek yogurt, 1.5 tsp ginger-garlic, 1 tsp salt, pepper, oregano, haldi, lemon. Sear 6–7 min/side on induction.', airfryer: '180°C for 14 min, flip at 8 min until 74°C internal.' },
-        { id: 'r2', title: 'Tandoori Chicken', cat: 'Chicken', url: '', induction: '120 g Greek yogurt, Kashmiri chilli, garam masala, dhania, jeera, kasuri methi. Pan-sear covered 12–14 min.', airfryer: '180°C for 15 min with light brush of oil.' },
-        { id: 'r3', title: 'Tomato-Salsa Chicken', cat: 'Chicken', url: '', induction: 'Simmer cubed breast in salsa, garlic, cumin, and herbs for 12 min.', airfryer: '180°C for 13 min, toss with warm salsa.' },
+        { id: 'r1', title: 'Lemon-Pepper Herb Chicken', cat: 'Chicken', url: '', induction: 'Marinate 1 kg breast with 100 g Greek yogurt, 1.5 tsp ginger-garlic, 1 tsp salt, pepper, oregano, haldi, lemon. Sear 6–7 min/side.', airfryer: '180°C for 14 min (or Ninja Combi Crisp), flip at 8 min.' },
+        { id: 'r2', title: 'Tandoori Chicken', cat: 'Chicken', url: '', induction: '120 g Greek yogurt, Kashmiri chilli, garam masala, dhania, jeera, kasuri methi. Pan-sear covered 12–14 min.', airfryer: '180°C for 15 min with light oil spray.' },
+        { id: 'r3', title: 'Tomato-Salsa Chicken', cat: 'Chicken', url: '', induction: 'Simmer cubed breast in tomato puree, garlic, cumin, and herbs for 12 min.', airfryer: '180°C for 13 min, toss with warm puree.' },
         { id: 'r4', title: 'Tandoori Low-Fat Paneer', cat: 'Paneer', url: '', induction: 'Marinate cubes in Greek yogurt + tandoori spices 15 min; sear 2–3 min/side.', airfryer: '180°C for 10 min, flip once.' },
-        { id: 'r5', title: 'Tomato Paneer Bhurji', cat: 'Paneer', url: '', induction: 'Crumble paneer into onion-tomato-pepper masala; cook 6 min.', airfryer: 'Roast peppers at 180°C for 8 min, fold into paneer.' },
-        { id: 'r6', title: 'Soya Chunk Masala', cat: 'Plant', url: '', induction: 'Boil & squeeze 200 g soya chunks; simmer in masala gravy 8 min.', airfryer: 'Crisp squeezed chunks at 180°C for 8 min before tossing.' },
-        { id: 'r7', title: 'Lemon Moong Dal', cat: 'Plant', url: '', induction: 'Pressure/pot-cook moong dal with haldi & jeera; finish with lemon.', airfryer: 'Air-fry cumin/garlic tadka garnish if desired.' },
-        { id: 'r8', title: 'Banana-Oat Shake', cat: 'Shake', url: '', induction: 'Blend 1 banana, 250 ml toned milk, 1 tbsp oats, 1 tsp honey, cinnamon.', airfryer: 'N/A — cold/room-temp blend.' }
+        { id: 'r5', title: 'Tomato Paneer Bhurji', cat: 'Paneer', url: '', induction: 'Crumble paneer into onion-tomato-capsicum masala; cook 6 min.', airfryer: 'Roast capsicum at 180°C for 8 min, fold in paneer.' },
+        { id: 'r6', title: 'Soya Chunk Masala', cat: 'Plant', url: '', induction: 'Boil & squeeze soya chunks; simmer in masala gravy 8 min.', airfryer: 'Crisp squeezed chunks at 180°C for 8 min before tossing.' },
+        { id: 'r7', title: 'Lemon Moong Dal', cat: 'Plant', url: '', induction: 'Cook moong dal with haldi & jeera; finish with lemon.', airfryer: 'Optional cumin/garlic garnish.' },
+        { id: 'r8', title: 'Banana-Oat Shake / Bowl', cat: 'Shake', url: '', induction: 'Soak or blend 1 banana, 200 ml skim milk, 40 g oats, 100 g Greek yogurt, honey.', airfryer: 'N/A — cold/room-temp.' }
       ];
 
+      const EVERY_WEEK_ITEMS = [
+        { id: 'ew1', name: 'Plain Greek Yogurt', cat: 'Dairy', desired: '2.4 kg', est: 720 },
+        { id: 'ew2', name: 'Skim / Double-Toned Milk', cat: 'Dairy', desired: '3.5 L', est: 210 },
+        { id: 'ew3', name: 'Whole Wheat Bread', cat: 'Grains', desired: '2 loaves', est: 110 },
+        { id: 'ew4', name: 'Bananas', cat: 'Fruits', desired: '14 pcs', est: 100 },
+        { id: 'ew5', name: 'Apples / Seasonal Fruit', cat: 'Fruits', desired: '7 pcs', est: 180 },
+        { id: 'ew6', name: 'Broccoli/French Beans/Carrots', cat: 'Veggies', desired: '1.5 kg', est: 150 },
+        { id: 'ew7', name: 'Capsicum', cat: 'Veggies', desired: '500 g', est: 60 },
+        { id: 'ew8', name: 'Onions', cat: 'Veggies', desired: '1 kg', est: 45 },
+        { id: 'ew9', name: 'Tomatoes', cat: 'Veggies', desired: '1 kg', est: 45 },
+        { id: 'ew10', name: 'Fresh Lemons', cat: 'Veggies', desired: '10 pcs', est: 40 },
+        { id: 'ew11', name: 'Garlic & Ginger', cat: 'Veggies', desired: '250 g', est: 60 },
+        { id: 'ew12', name: 'Fresh Coriander & Green Chillies', cat: 'Veggies', desired: '2 bunches', est: 30 },
+        { id: 'ew13', name: 'Tomato Puree', cat: 'Pantry', desired: '3 packs', est: 90 },
+        { id: 'ew14', name: 'Rolled Oats', cat: 'Grains', desired: '350 g', est: 75 },
+        { id: 'ew15', name: 'Basmati Rice', cat: 'Grains', desired: '1.1 kg', est: 130 },
+        { id: 'ew16', name: 'Whole Wheat Atta', cat: 'Grains', desired: '500 g', est: 30 },
+        { id: 'ew17', name: 'Roasted Peanuts / Peanut Butter', cat: 'Nuts', desired: '150 g', est: 55 },
+        { id: 'ew18', name: 'Cooking Oil', cat: 'Pantry', desired: '250 ml', est: 65 }
+      ];
+
+      function mkWeekly(list) {
+        return list.map((x) => ({ ...x, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' }));
+      }
+
       const DEFAULT_SHOP = {
-        nonveg: [
-          { id: 'nv1', name: 'Boneless Chicken Breast (2.2 kg)', qty: '2.2 kg', exp: 660, actual: 0, done: false },
-          { id: 'nv2', name: 'Eggs (2 dozen)', qty: '24 pcs', exp: 180, actual: 0, done: false },
-          { id: 'nv3', name: 'Plain Greek Yogurt (daily staple)', qty: '1 kg', exp: 320, actual: 0, done: false },
-          { id: 'nv4', name: 'Bananas (daily staple)', qty: '12 pcs', exp: 80, actual: 0, done: false },
-          { id: 'nv5', name: 'Apples (daily staple)', qty: '6 pcs', exp: 180, actual: 0, done: false },
-          { id: 'nv6', name: 'Spinach & Pepper (daily staple)', qty: '2 bunches + 200g', exp: 120, actual: 0, done: false }
-        ],
-        veg: [
-          { id: 'v1', name: 'Low-Fat Paneer (1.3 kg)', qty: '1.3 kg', exp: 580, actual: 0, done: false },
-          { id: 'v2', name: 'Plain Greek Yogurt (daily staple)', qty: '1 kg', exp: 320, actual: 0, done: false },
-          { id: 'v3', name: 'Bananas & Apples', qty: '1 doz + 6 pcs', exp: 260, actual: 0, done: false },
-          { id: 'v4', name: 'Spinach, Broccoli & Pepper', qty: 'Batch', exp: 240, actual: 0, done: false }
-        ],
+        nonveg: mkWeekly([
+          { id: 'nv1', name: 'Boneless Chicken Breast (Skinless)', cat: 'Protein', desired: '2.3 kg', est: 720 },
+          { id: 'nv2', name: 'Whole Eggs (30-egg tray)', cat: 'Protein', desired: '1 tray', est: 210 },
+          { id: 'nv3', name: 'Extra Egg Whites', cat: 'Protein', desired: '12 eggs', est: 85 },
+          { id: 'nv4', name: 'Thick Poha', cat: 'Grains', desired: '500 g', est: 45 },
+          ...EVERY_WEEK_ITEMS.map((i) => ({ ...i, id: `nv_${i.id}` }))
+        ]),
+        veg: mkWeekly([
+          { id: 'vg1', name: 'Low-Fat Paneer', cat: 'Protein', desired: '2.2 kg', est: 880 },
+          { id: 'vg2', name: 'Soya Chunks', cat: 'Protein', desired: '300 g', est: 55 },
+          { id: 'vg3', name: 'Whole Green Moong / Sprouts', cat: 'Protein', desired: '500 g', est: 80 },
+          { id: 'vg4', name: 'Besan / Moong Dal', cat: 'Protein', desired: '600 g', est: 75 },
+          ...EVERY_WEEK_ITEMS.map((i) => ({ ...i, id: `vg_${i.id}` }))
+        ]),
         capex: [
-          { id: 'c1', name: 'Digital Kitchen Weighing Scale', qty: '1', exp: 550, actual: 0, done: false },
-          { id: 'c2', name: 'Airtight Meal-Prep Boxes', qty: '6 pack', exp: 700, actual: 0, done: false },
-          { id: 'c3', name: 'Masala & Spice Restock', qty: 'Set', exp: 650, actual: 0, done: false }
+          // Equipment (CapEx)
+          { id: 'eq1', group: 'Equipment', name: 'Air Fryer (4.5–5 L Digital / Ninja Combi)', desired: '1 unit', est: 20000, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'eq2', group: 'Equipment', name: 'Induction Cooktop (2000W)', desired: '1 unit', est: 2500, boughtQty: '1 unit', purchaseDate: '', realCost: 0, status: 'Previously Owned' },
+          { id: 'eq3', group: 'Equipment', name: 'Non-Stick Kadhai + Lid', desired: '1 unit', est: 1200, boughtQty: '1 unit', purchaseDate: '', realCost: 0, status: 'Previously Owned' },
+          { id: 'eq4', group: 'Equipment', name: 'Steel Saucepan + Lid', desired: '1 unit', est: 750, boughtQty: '1 unit', purchaseDate: '', realCost: 0, status: 'Previously Owned' },
+          { id: 'eq5', group: 'Equipment', name: 'Pressure Cooker 3L', desired: '1 unit', est: 1500, boughtQty: '1 unit', purchaseDate: '', realCost: 0, status: 'Previously Owned' },
+          { id: 'eq6', group: 'Equipment', name: 'Digital Kitchen Food Scale', desired: '1 unit', est: 450, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'eq7', group: 'Equipment', name: 'Tight Plastic Meal-Prep Boxes', desired: '6 pack', est: 800, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'eq8', group: 'Equipment', name: 'High-Speed Blender', desired: '1 unit', est: 2200, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'eq9', group: 'Equipment', name: 'Air Fryer Parchment Liners', desired: '1 pack', est: 300, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'eq10', group: 'Equipment', name: 'Oil Spray Bottle + Measuring Spoons', desired: '1 set', est: 350, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'eq11', group: 'Equipment', name: 'Chef Knife + Chopping Board + Tongs', desired: '1 set', est: 650, boughtQty: '1 set', purchaseDate: '', realCost: 0, status: 'Previously Owned' },
+          // Pantry & Masalas
+          { id: 'pt1', group: 'Pantry', name: 'Basmati Rice', desired: '5 kg', est: 650, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt2', group: 'Pantry', name: 'Rolled Oats', desired: '2 kg', est: 420, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt3', group: 'Pantry', name: 'Whole Wheat Atta', desired: '5 kg', est: 260, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt4', group: 'Pantry', name: 'Rice Bran / Olive Oil', desired: '2 L', est: 480, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt5', group: 'Pantry', name: 'Natural Unsweetened Peanut Butter', desired: '1 kg', est: 380, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt6', group: 'Pantry', name: 'Raw Peanuts', desired: '500 g', est: 95, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt7', group: 'Pantry', name: 'Honey', desired: '500 g', est: 220, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt8', group: 'Pantry', name: 'Ginger-Garlic Paste', desired: '2x200 g', est: 110, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt9', group: 'Pantry', name: 'Kashmiri Red Chilli Powder', desired: '200 g', est: 140, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt10', group: 'Pantry', name: 'Garam Masala', desired: '100 g', est: 95, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt11', group: 'Pantry', name: 'Kasuri Methi', desired: '50 g', est: 45, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt12', group: 'Pantry', name: 'Black Pepper Powder', desired: '100 g', est: 110, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt13', group: 'Pantry', name: 'Italian Mixed Herbs / Oregano', desired: '1 jar', est: 160, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt14', group: 'Pantry', name: 'Turmeric / Cumin / Coriander Powder', desired: '1 set', est: 150, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt15', group: 'Pantry', name: 'Iodized / Pink Salt', desired: '1 kg', est: 35, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt16', group: 'Pantry', name: 'Roasted Sattu Flour', desired: '500 g', est: 90, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt17', group: 'Pantry', name: 'Whey Protein', desired: '2 kg', est: 4200, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt18', group: 'Pantry', name: 'Creatine Monohydrate', desired: '250 g', est: 750, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' },
+          { id: 'pt19', group: 'Pantry', name: 'Steel Water / Shaker Bottle', desired: '700 ml', est: 350, boughtQty: '', purchaseDate: '', realCost: '', status: 'Pending' }
         ]
       };
 
@@ -518,7 +609,7 @@
           days: {},
           meals: {},
           recipes: DEFAULT_RECIPES,
-          shop: DEFAULT_SHOP
+          shop: JSON.parse(JSON.stringify(DEFAULT_SHOP))
         };
       }
 
@@ -527,7 +618,13 @@
           const raw = localStorage.getItem(STORAGE_KEY);
           if (!raw) return createDefaultState();
           const parsed = JSON.parse(raw);
-          return { ...createDefaultState(), ...parsed, profile: { ...createDefaultState().profile, ...(parsed.profile || {}) } };
+          const def = createDefaultState();
+          return {
+            ...def,
+            ...parsed,
+            profile: { ...def.profile, ...(parsed.profile || {}) },
+            shop: parsed.shop && parsed.shop.nonveg && parsed.shop.capex ? parsed.shop : def.shop
+          };
         } catch (err) {
           return createDefaultState();
         }
@@ -558,6 +655,37 @@
         setTimeout(() => el.remove(), 2600);
       }
 
+      function parseQty(str) {
+        if (!str) return null;
+        const m = String(str).trim().match(/^(\d+(?:\.\d+)?)\s*([a-zA-Z]+)?/);
+        if (!m) return null;
+        return { num: parseFloat(m[1]), unit: (m[2] || '').toLowerCase() };
+      }
+
+      function normalizeUnit(num, unit) {
+        if (unit === 'g' || unit === 'gram' || unit === 'grams') return { val: num, base: 'mass' };
+        if (unit === 'kg') return { val: num * 1000, base: 'mass' };
+        if (unit === 'ml') return { val: num, base: 'vol' };
+        if (unit === 'l' || unit === 'liter' || unit === 'liters') return { val: num * 1000, base: 'vol' };
+        return { val: num, base: unit || 'unit' };
+      }
+
+      function computeRemaining(item) {
+        if (item.status === 'Bought') return { text: '0 (Done)', done: true };
+        const d = parseQty(item.desired);
+        const b = parseQty(item.boughtQty);
+        if (!b || !b.num) return { text: item.desired, done: false };
+        if (!d) return { text: 'Check qty', done: false };
+        const dn = normalizeUnit(d.num, d.unit);
+        const bn = normalizeUnit(b.num, b.unit);
+        if (dn.base !== bn.base) return { text: 'Unit mismatch', done: false };
+        const diff = dn.val - bn.val;
+        if (diff <= 0.0001) return { text: '0 (Done)', done: true };
+        if (dn.base === 'mass') return { text: diff >= 1000 ? `${+(diff / 1000).toFixed(2)} kg` : `${Math.round(diff)} g`, done: false };
+        if (dn.base === 'vol') return { text: diff >= 1000 ? `${+(diff / 1000).toFixed(2)} L` : `${Math.round(diff)} ml`, done: false };
+        return { text: `${+diff.toFixed(2)} ${d.unit}`.trim(), done: false };
+      }
+
       function ensureDayData(dateStr) {
         if (!state.days[dateStr]) state.days[dateStr] = { sessions: {}, notes: '' };
         return state.days[dateStr];
@@ -565,10 +693,7 @@
 
       function getDayPlan(dateStr) {
         const d = new Date(dateStr + 'T00:00:00');
-        const year = d.getFullYear();
-        const month = d.getMonth() + 1;
-        const day = d.getDate();
-        const dow = d.getDay();
+        const year = d.getFullYear(), month = d.getMonth() + 1, day = d.getDate(), dow = d.getDay();
         const dowNames = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
         const prettyDate = `${dowNames[dow]}, ${d.toLocaleString('en-US', { month: 'short' })} ${day}, ${year}`;
 
@@ -576,11 +701,8 @@
           const custom = state.customDays[dateStr];
           return { mapped: true, label: custom.label || 'Custom Workout', prettyDate, isTravel: false, isRest: false, isMobility: false, sessions: custom.sessions };
         }
-
         const inSheet = year === 2027 && month >= 1 && month <= 3;
-        if (!inSheet) {
-          return { mapped: false, label: 'No Workout Mapped — Unscheduled Date', prettyDate, isTravel: false, isRest: false, isMobility: false, sessions: [] };
-        }
+        if (!inSheet) return { mapped: false, label: 'No Workout Mapped — Unscheduled Date', prettyDate, isTravel: false, isRest: false, isMobility: false, sessions: [] };
 
         const isTravel = month === 2 && day >= 1 && day <= 7;
         const isRest = dow === 0;
@@ -622,22 +744,20 @@
                 { name: 'Hollow-Body Hold', sets: 3, target: '25–35s', rest: 45, type: 'core', cue: 'Flip-tuck core tension.' }
               ];
 
-        const gym = (isTravel || isMobility || isRest)
-          ? []
-          : (dow === 1 || dow === 4)
-            ? [
-                { name: 'Incline Smith / DB Press', sets, target: '8–12 reps', rest: 90, type: 'push', cue: 'Scapulae pinned, 1–2 RIR.' },
-                { name: 'Dead-Hang Pull-Ups to Chest', sets, target: '5–8 reps', rest: 90, type: 'pull', cue: 'Full hang to sternum.' },
-                { name: 'Chest-Supported Lateral Raises', sets, target: '12–15 reps', rest: 60, type: 'push', cue: 'Lead with elbows.' },
-                { name: 'Cable Rows', sets, target: '10–12 reps', rest: 75, type: 'pull', cue: 'Pause 1s at lower ribs.' },
-                { name: 'Incline Kelso Shrugs', sets, target: '10–12 reps', rest: 60, type: 'pull', cue: 'Retract without neck strain.' }
-              ]
-            : [
-                { name: 'Barbell / Goblet Squat', sets, target: '8–12 reps', rest: 105, type: 'squat', cue: 'Brace, stop before knee pain.' },
-                { name: 'Romanian Deadlifts (RDL)', sets, target: '8–10 reps', rest: 90, type: 'squat', cue: 'Soft knees, hamstring stretch.' },
-                { name: 'Straight-Leg Calf Raises', sets, target: '12–15 reps', rest: 60, type: 'squat', cue: 'Full pause top & bottom.' },
-                { name: 'Lateral Raise Superset', sets: 3, target: '12–15 + drop', rest: 60, type: 'push', cue: 'Controlled side-delt burnout.' }
-              ];
+        const gym = (isTravel || isMobility || isRest) ? [] : (dow === 1 || dow === 4)
+          ? [
+              { name: 'Incline Smith / DB Press', sets, target: '8–12 reps', rest: 90, type: 'push', cue: 'Scapulae pinned, 1–2 RIR.' },
+              { name: 'Dead-Hang Pull-Ups to Chest', sets, target: '5–8 reps', rest: 90, type: 'pull', cue: 'Full hang to sternum.' },
+              { name: 'Chest-Supported Lateral Raises', sets, target: '12–15 reps', rest: 60, type: 'push', cue: 'Lead with elbows.' },
+              { name: 'Cable Rows', sets, target: '10–12 reps', rest: 75, type: 'pull', cue: 'Pause 1s at lower ribs.' },
+              { name: 'Incline Kelso Shrugs', sets, target: '10–12 reps', rest: 60, type: 'pull', cue: 'Retract without neck strain.' }
+            ]
+          : [
+              { name: 'Barbell / Goblet Squat', sets, target: '8–12 reps', rest: 105, type: 'squat', cue: 'Brace, stop before knee pain.' },
+              { name: 'Romanian Deadlifts (RDL)', sets, target: '8–10 reps', rest: 90, type: 'squat', cue: 'Soft knees, hamstring stretch.' },
+              { name: 'Straight-Leg Calf Raises', sets, target: '12–15 reps', rest: 60, type: 'squat', cue: 'Full pause top & bottom.' },
+              { name: 'Lateral Raise Superset', sets: 3, target: '12–15 + drop', rest: 60, type: 'push', cue: 'Controlled side-delt burnout.' }
+            ];
 
         const recovery = [
           { name: 'Legs-Up-the-Wall (Viparita Karani)', sets: 1, target: '5 min', rest: 15, type: 'supine', cue: 'Lymphatic & venous return.' },
@@ -650,12 +770,7 @@
         ];
 
         return {
-          mapped: true,
-          label: `${phase} · ${isTravel ? 'Travel Swap' : splitMap[dow]}`,
-          prettyDate,
-          isTravel,
-          isRest,
-          isMobility,
+          mapped: true, label: `${phase} · ${isTravel ? 'Travel Swap' : splitMap[dow]}`, prettyDate, isTravel, isRest, isMobility,
           sessions: [
             { id: 's1', title: '1. Warm-Up at Home', subtitle: 'Dynamic mobility & split/flip prep', exercises: warmup },
             { id: 's2', title: '2. Home Exercises', subtitle: isTravel ? 'Zero-equipment travel swap' : 'Calisthenics, core & prep', exercises: home },
@@ -677,13 +792,10 @@
         return map[type] || map.push;
       }
 
-      // --- Tabs ---
       function setTab(tab) {
         state.activeTab = tab;
         saveState();
-        ['today', 'meals', 'recipes', 'shop', 'profile'].forEach((t) => {
-          document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab);
-        });
+        ['today', 'meals', 'recipes', 'shop', 'profile'].forEach((t) => document.getElementById(`view-${t}`).classList.toggle('hidden', t !== tab));
         document.querySelectorAll('.nav-btn').forEach((btn) => {
           const active = btn.dataset.tab === tab;
           btn.className = `nav-btn flex flex-col items-center py-1 rounded-xl text-[11px] ${active ? 'text-[#0F766E] font-bold' : 'text-slate-500 font-semibold'}`;
@@ -695,17 +807,14 @@
         if (tab === 'profile') renderProfile();
       }
 
-      // --- Calendar & Today ---
       function renderCalendar() {
-        const y = state.calYear;
-        const m = state.calMonth;
+        const y = state.calYear, m = state.calMonth;
         document.getElementById('cal-month-title').textContent = new Date(y, m - 1, 1).toLocaleString('en-US', { month: 'long', year: 'numeric' });
         const grid = document.getElementById('calendar-grid');
         grid.innerHTML = '';
         const daysInMonth = new Date(y, m, 0).getDate();
         const firstDow = (new Date(y, m - 1, 1).getDay() + 6) % 7;
         const todayIso = getTodayISO();
-
         for (let i = 0; i < firstDow; i++) grid.appendChild(document.createElement('div'));
         for (let day = 1; day <= daysInMonth; day++) {
           const dateStr = `${y}-${String(m).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
@@ -714,19 +823,15 @@
           const doneCount = rec ? Object.values(rec.sessions || {}).filter((s) => s.done).length : 0;
           const isSelected = dateStr === state.currentDate;
           const isToday = dateStr === todayIso;
-
           let dotClass = 'bg-transparent';
           if (doneCount >= 1) dotClass = 'bg-emerald-500';
           else if (plan.isTravel) dotClass = 'bg-[#D97706]';
           else if (plan.mapped && plan.isRest) dotClass = 'bg-slate-300';
           else if (plan.mapped && plan.isMobility) dotClass = 'bg-sky-500';
           else if (plan.mapped) dotClass = 'bg-[#0F766E]';
-
           const btn = document.createElement('button');
           btn.type = 'button';
-          btn.className = `relative flex flex-col items-center justify-center h-11 rounded-xl text-xs font-bold border transition ${
-            isSelected ? 'bg-[#0F766E] text-white border-[#0F766E]' : isToday ? 'bg-teal-50 text-[#0F766E] border-[#0F766E]' : plan.isTravel ? 'bg-amber-50 text-amber-900 border-amber-200' : 'bg-[#F8FAFC] text-[#0F172A] border-transparent hover:border-[#E2E8F0]'
-          }`;
+          btn.className = `relative flex flex-col items-center justify-center h-11 rounded-xl text-xs font-bold border transition ${isSelected ? 'bg-[#0F766E] text-white border-[#0F766E]' : isToday ? 'bg-teal-50 text-[#0F766E] border-[#0F766E]' : plan.isTravel ? 'bg-amber-50 text-amber-900 border-amber-200' : 'bg-[#F8FAFC] text-[#0F172A] border-transparent hover:border-[#E2E8F0]'}`;
           btn.innerHTML = `<span>${day}</span><span class="w-1.5 h-1.5 rounded-full mt-0.5 ${isSelected ? 'bg-white' : dotClass}"></span>`;
           btn.addEventListener('click', () => { state.currentDate = dateStr; saveState(); renderToday(); });
           grid.appendChild(btn);
@@ -741,22 +846,17 @@
         document.getElementById('day-meta').textContent = plan.label;
         document.getElementById('travel-banner').classList.toggle('hidden', !plan.isTravel);
         document.getElementById('daily-notes').value = dayData.notes || '';
-
         const badge = document.getElementById('selected-day-badge');
         if (!plan.mapped) { badge.textContent = 'Unscheduled'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0'; }
         else if (plan.isTravel) { badge.textContent = 'Travel Swap'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-[#D97706] shrink-0'; }
         else if (plan.isRest) { badge.textContent = 'Rest Day'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0'; }
         else { badge.textContent = 'Scheduled'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-[#0F766E] border border-teal-200 shrink-0'; }
-
         document.getElementById('mapped-day-actions').classList.toggle('hidden', !plan.mapped);
         document.getElementById('unmapped-day-actions').classList.toggle('hidden', plan.mapped);
-
-        let active = 0, total = 0;
-        const done = [], pending = [];
+        let active = 0, total = 0; const done = [], pending = [];
         plan.sessions.forEach((sess) => {
           const r = dayData.sessions[sess.id] || { done: false, activeSec: 0, totalSec: 0 };
-          active += r.activeSec || 0;
-          total += r.totalSec || 0;
+          active += r.activeSec || 0; total += r.totalSec || 0;
           (r.done ? done : pending).push(sess.title);
         });
         document.getElementById('day-active-time').textContent = fmtHuman(active);
@@ -766,36 +866,19 @@
         document.getElementById('summary-pending-list').innerHTML = pending.length ? pending.map((t) => `<li>${escapeHtml(t)}</li>`).join('') : '<li class="text-[#0F766E]">All done!</li>';
       }
 
-      // --- Quick 4-Session Picker & Runner ---
       function openPicker() {
         const plan = getDayPlan(state.currentDate);
         if (!plan.mapped) return;
         const dayData = ensureDayData(state.currentDate);
         document.getElementById('picker-date-label').textContent = `${plan.prettyDate} · ${plan.label}`;
-        document.getElementById('picker-title').textContent = 'Quick 4-Session Picker';
         const list = document.getElementById('picker-sessions-list');
         list.innerHTML = '';
         plan.sessions.forEach((sess) => {
           const r = dayData.sessions[sess.id] || { done: false, activeSec: 0, totalSec: 0 };
           const card = document.createElement('div');
           card.className = `rounded-2xl border p-3 flex items-center justify-between gap-2 ${r.done ? 'bg-teal-50/50 border-[#0F766E]' : 'bg-[#F8FAFC] border-[#E2E8F0]'}`;
-          card.innerHTML = `
-            <button type="button" class="p-chk flex items-start gap-2.5 text-left flex-1">
-              <span class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold ${r.done ? 'bg-[#0F766E] border-[#0F766E] text-white' : 'bg-white border-slate-300'}">${r.done ? '✓' : ''}</span>
-              <div>
-                <div class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(sess.title)}</div>
-                <div class="text-[11px] text-slate-500">${escapeHtml(sess.subtitle)} · ${sess.exercises.length} moves</div>
-              </div>
-            </button>
-            ${sess.exercises.length ? '<button type="button" class="p-start px-3 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-bold shrink-0">Start</button>' : ''}
-          `;
-          card.querySelector('.p-chk').addEventListener('click', () => {
-            r.done = !r.done;
-            dayData.sessions[sess.id] = r;
-            saveState();
-            openPicker();
-            renderToday();
-          });
+          card.innerHTML = `<button type="button" class="p-chk flex items-start gap-2.5 text-left flex-1"><span class="mt-0.5 w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold ${r.done ? 'bg-[#0F766E] border-[#0F766E] text-white' : 'bg-white border-slate-300'}">${r.done ? '✓' : ''}</span><div><div class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(sess.title)}</div><div class="text-[11px] text-slate-500">${escapeHtml(sess.subtitle)} · ${sess.exercises.length} moves</div></div></button>${sess.exercises.length ? '<button type="button" class="p-start px-3 py-2 rounded-xl bg-[#0F766E] text-white text-xs font-bold shrink-0">Start</button>' : ''}`;
+          card.querySelector('.p-chk').addEventListener('click', () => { r.done = !r.done; dayData.sessions[sess.id] = r; saveState(); openPicker(); renderToday(); });
           const sb = card.querySelector('.p-start');
           if (sb) sb.addEventListener('click', () => { document.getElementById('picker-modal').classList.add('hidden'); openRunner(sess); });
           list.appendChild(card);
@@ -804,9 +887,7 @@
       }
 
       let runner = null;
-      function stopRunnerTimers() {
-        if (runner && runner.tick) clearInterval(runner.tick);
-      }
+      function stopRunnerTimers() { if (runner && runner.tick) clearInterval(runner.tick); }
       function openRunner(sess) {
         stopRunnerTimers();
         runner = { sess, exIdx: 0, setIdx: 1, activeSec: 0, totalSec: 0, restSec: 0, inRest: false, tick: null };
@@ -818,9 +899,7 @@
             runner.restSec -= 1;
             document.getElementById('runner-rest-clock').textContent = fmtClock(runner.restSec);
             if (runner.restSec <= 0) { runner.inRest = false; renderRunner(); }
-          } else {
-            runner.activeSec += 1;
-          }
+          } else runner.activeSec += 1;
           document.getElementById('runner-active-clock').textContent = fmtClock(runner.activeSec);
         }, 1000);
       }
@@ -840,26 +919,19 @@
         stopRunnerTimers();
         const dayData = ensureDayData(state.currentDate);
         const prev = dayData.sessions[runner.sess.id] || { done: false, activeSec: 0, totalSec: 0 };
-        dayData.sessions[runner.sess.id] = {
-          done: true,
-          activeSec: (prev.activeSec || 0) + runner.activeSec,
-          totalSec: (prev.totalSec || 0) + runner.totalSec
-        };
+        dayData.sessions[runner.sess.id] = { done: true, activeSec: (prev.activeSec || 0) + runner.activeSec, totalSec: (prev.totalSec || 0) + runner.totalSec };
         saveState();
         document.getElementById('runner-modal').classList.add('hidden');
         renderToday();
         showToast(`${runner.sess.title} completed!`);
       }
 
-      // --- Meals ---
       function renderMeals() {
         document.querySelectorAll('.meal-week-btn').forEach((b) => {
-          const active = b.dataset.mealWeek === state.mealWeek;
-          b.className = `meal-week-btn px-3 py-1.5 rounded-lg text-xs font-bold ${active ? 'bg-[#0F766E] text-white' : 'text-slate-600'}`;
+          b.className = `meal-week-btn px-3 py-1.5 rounded-lg text-xs font-bold ${b.dataset.mealWeek === state.mealWeek ? 'bg-[#0F766E] text-white' : 'text-slate-600'}`;
         });
         document.querySelectorAll('.protein-btn').forEach((b) => {
-          const active = b.dataset.proteinMode === state.proteinMode;
-          b.className = `protein-btn px-2.5 py-1.5 rounded-lg text-xs font-bold ${active ? 'bg-[#0F766E] text-white' : 'text-slate-600'}`;
+          b.className = `protein-btn px-2.5 py-1.5 rounded-lg text-xs font-bold ${b.dataset.proteinMode === state.proteinMode ? 'bg-[#0F766E] text-white' : 'text-slate-600'}`;
         });
         const list = document.getElementById('meals-list');
         list.innerHTML = '';
@@ -869,32 +941,13 @@
           const entry = state.meals[key][m.id] || { prepared: false, eatenAt: '' };
           const card = document.createElement('div');
           card.className = 'bg-white rounded-2xl border border-[#E2E8F0] p-3.5 shadow-sm space-y-2';
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <div><span class="text-[11px] font-bold text-[#0F766E] tabular-nums">${escapeHtml(m.slot)}</span> · <span class="text-sm font-extrabold">${escapeHtml(m.title)}</span></div>
-              ${entry.eatenAt ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">Eaten ${escapeHtml(entry.eatenAt)}</span>` : ''}
-            </div>
-            <p class="text-xs text-slate-600">${escapeHtml(state.proteinMode === '155' ? `${m.base} · ${m.stretch}` : m.base)}</p>
-            <div class="flex items-center gap-2 pt-1">
-              <button type="button" class="m-prep px-3 py-1.5 rounded-xl text-xs font-bold border ${entry.prepared ? 'bg-teal-50 border-[#0F766E] text-[#0F766E]' : 'bg-[#F8FAFC] border-[#E2E8F0] text-slate-700'}">${entry.prepared ? '✓ Prepared' : 'Mark Prepared'}</button>
-              <button type="button" class="m-eat px-3 py-1.5 rounded-xl text-xs font-bold ${entry.eatenAt ? 'bg-[#0F766E] text-white' : 'bg-[#F8FAFC] border border-[#E2E8F0] text-slate-700'}">${entry.eatenAt ? 'Eaten (Tap to Clear)' : 'Mark Eaten Now'}</button>
-            </div>
-          `;
+          card.innerHTML = `<div class="flex items-center justify-between gap-2"><div><span class="text-[11px] font-bold text-[#0F766E] tabular-nums">${escapeHtml(m.slot)}</span> · <span class="text-sm font-extrabold">${escapeHtml(m.title)}</span></div>${entry.eatenAt ? `<span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 border border-emerald-200 tabular-nums">Eaten ${escapeHtml(entry.eatenAt)}</span>` : ''}</div><p class="text-xs text-slate-600">${escapeHtml(state.proteinMode === '155' ? `${m.base} · ${m.stretch}` : m.base)}</p><div class="flex items-center gap-2 pt-1"><button type="button" class="m-prep px-3 py-1.5 rounded-xl text-xs font-bold border ${entry.prepared ? 'bg-teal-50 border-[#0F766E] text-[#0F766E]' : 'bg-[#F8FAFC] border-[#E2E8F0] text-slate-700'}">${entry.prepared ? '✓ Prepared' : 'Mark Prepared'}</button><button type="button" class="m-eat px-3 py-1.5 rounded-xl text-xs font-bold ${entry.eatenAt ? 'bg-[#0F766E] text-white' : 'bg-[#F8FAFC] border border-[#E2E8F0] text-slate-700'}">${entry.eatenAt ? 'Eaten (Clear)' : 'Mark Eaten Now'}</button></div>`;
           card.querySelector('.m-prep').addEventListener('click', () => { entry.prepared = !entry.prepared; saveState(); renderMeals(); });
-          card.querySelector('.m-eat').addEventListener('click', () => {
-            if (entry.eatenAt) entry.eatenAt = '';
-            else {
-              const now = new Date();
-              entry.eatenAt = now.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-            }
-            saveState();
-            renderMeals();
-          });
+          card.querySelector('.m-eat').addEventListener('click', () => { entry.eatenAt = entry.eatenAt ? '' : new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }); saveState(); renderMeals(); });
           list.appendChild(card);
         });
       }
 
-      // --- Recipes ---
       function renderRecipes() {
         const cats = ['All', 'Chicken', 'Paneer', 'Plant', 'Shake'];
         const filters = document.getElementById('recipe-filters');
@@ -908,62 +961,173 @@
           filters.appendChild(btn);
         });
         const q = (state.recipeSearch || '').toLowerCase();
-        const items = state.recipes.filter((r) => (state.recipeFilter === 'All' || r.cat === state.recipeFilter) && (!q || r.title.toLowerCase().includes(q)));
         const list = document.getElementById('recipes-list');
         list.innerHTML = '';
-        items.forEach((r) => {
+        state.recipes.filter((r) => (state.recipeFilter === 'All' || r.cat === state.recipeFilter) && (!q || r.title.toLowerCase().includes(q))).forEach((r) => {
           const card = document.createElement('div');
           card.className = 'bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-2';
-          card.innerHTML = `
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-sm font-extrabold">${escapeHtml(r.title)}</h3>
-              <span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-[#0F766E]">${escapeHtml(r.cat)}</span>
-            </div>
-            <div class="text-xs text-slate-600 space-y-1">
-              <p><strong class="text-[#0F172A]">Induction:</strong> ${escapeHtml(r.induction)}</p>
-              <p><strong class="text-[#D97706]">Air Fryer (180°C):</strong> ${escapeHtml(r.airfryer)}</p>
-            </div>
-          `;
+          card.innerHTML = `<div class="flex items-center justify-between gap-2"><h3 class="text-sm font-extrabold">${escapeHtml(r.title)}</h3><span class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-[#0F766E]">${escapeHtml(r.cat)}</span></div><div class="text-xs text-slate-600 space-y-1"><p><strong class="text-[#0F172A]">Induction:</strong> ${escapeHtml(r.induction)}</p><p><strong class="text-[#D97706]">Air Fryer / Ninja Combi:</strong> ${escapeHtml(r.airfryer)}</p></div>`;
           list.appendChild(card);
         });
       }
 
-      // --- Shop ---
+      // --- UPGRADED SHOP TAB (v1.3) ---
+      function statusPillClass(status) {
+        if (status === 'Bought') return 'bg-emerald-50 text-emerald-700 border-emerald-300';
+        if (status === 'Partial') return 'bg-amber-50 text-[#D97706] border-amber-300';
+        if (status === 'Previously Owned') return 'bg-slate-100 text-slate-600 border-slate-300';
+        return 'bg-white text-slate-700 border-[#E2E8F0]';
+      }
+
       function renderShop() {
         document.querySelectorAll('.shop-tab-btn').forEach((b) => {
           const active = b.dataset.shopTab === state.shopTab;
-          b.className = `shop-tab-btn py-2 rounded-lg text-xs font-bold ${active ? 'bg-[#0F766E] text-white' : 'text-slate-600'}`;
+          b.className = `shop-tab-btn py-2 px-1 rounded-lg text-[11px] font-bold leading-tight ${active ? 'bg-[#0F766E] text-white' : 'text-slate-600'}`;
         });
-        const items = state.shop[state.shopTab] || [];
-        let exp = 0, act = 0;
-        items.forEach((i) => { exp += Number(i.exp || 0); act += Number(i.actual || 0); });
-        const diff = act - exp;
-        document.getElementById('shop-expected-total').textContent = `₹${exp}`;
-        document.getElementById('shop-actual-total').textContent = `₹${act}`;
-        document.getElementById('shop-variance-total').textContent = `${diff >= 0 ? '+' : ''}₹${diff}`;
+
+        const isCapex = state.shopTab === 'capex';
+        document.getElementById('shop-weekly-summary').classList.toggle('hidden', isCapex);
+        document.getElementById('shop-capex-summary').classList.toggle('hidden', !isCapex);
+        document.getElementById('shop-custom-bar').classList.toggle('hidden', isCapex);
 
         const list = document.getElementById('shop-list');
         list.innerHTML = '';
-        items.forEach((item) => {
-          const row = document.createElement('div');
-          row.className = 'bg-white rounded-2xl border border-[#E2E8F0] p-3 flex items-center justify-between gap-2';
-          row.innerHTML = `
-            <button type="button" class="s-chk flex items-center gap-2.5 text-left flex-1 min-w-0">
-              <span class="w-5 h-5 rounded-md border flex items-center justify-center text-xs font-bold shrink-0 ${item.done ? 'bg-[#0F766E] border-[#0F766E] text-white' : 'border-slate-300'}">${item.done ? '✓' : ''}</span>
-              <div class="min-w-0">
-                <div class="text-xs font-bold truncate ${item.done ? 'line-through text-slate-400' : 'text-[#0F172A]'}">${escapeHtml(item.name)}</div>
-                <div class="text-[10px] text-slate-500 tabular-nums">${escapeHtml(item.qty || '')} · Exp ₹${Number(item.exp || 0)}</div>
+
+        if (!isCapex) {
+          const items = state.shop[state.shopTab] || [];
+          let estTotal = 0, spentTotal = 0, remTotal = 0;
+          items.forEach((it) => {
+            estTotal += Number(it.est || 0);
+            const rc = it.realCost !== '' && it.realCost !== null && it.realCost !== undefined ? Number(it.realCost) : 0;
+            spentTotal += rc;
+            if (it.status !== 'Bought') remTotal += Number(it.est || 0);
+          });
+          document.getElementById('shop-est-total').textContent = `₹${estTotal.toLocaleString('en-IN')}`;
+          document.getElementById('shop-spent-total').textContent = `₹${spentTotal.toLocaleString('en-IN')}`;
+          document.getElementById('shop-rem-total').textContent = `₹${remTotal.toLocaleString('en-IN')}`;
+
+          items.forEach((item) => {
+            const rem = computeRemaining(item);
+            const card = document.createElement('div');
+            card.className = `bg-white rounded-2xl border p-3 shadow-sm space-y-2.5 ${item.status === 'Bought' ? 'border-emerald-200 bg-emerald-50/20' : item.status === 'Partial' ? 'border-amber-200' : 'border-[#E2E8F0]'}`;
+            card.innerHTML = `
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(item.name)}</span>
+                    <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600">${escapeHtml(item.cat || 'Item')}</span>
+                  </div>
+                  <div class="text-[11px] text-slate-500 mt-0.5 tabular-nums">
+                    Desired: <strong class="text-[#0F172A]">${escapeHtml(item.desired)}</strong> · Est: <strong class="text-[#0F172A]">₹${Number(item.est || 0)}</strong>
+                  </div>
+                </div>
+                <select class="w-status text-[10px] font-bold px-2 py-1 rounded-lg border shrink-0 ${statusPillClass(item.status)}">
+                  <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                  <option value="Partial" ${item.status === 'Partial' ? 'selected' : ''}>Partial</option>
+                  <option value="Bought" ${item.status === 'Bought' ? 'selected' : ''}>Bought</option>
+                </select>
               </div>
-            </button>
-            <input type="number" min="0" value="${Number(item.actual || 0)}" aria-label="Actual cost" class="s-act w-20 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5 text-xs font-bold text-right tabular-nums" />
-          `;
-          row.querySelector('.s-chk').addEventListener('click', () => { item.done = !item.done; saveState(); renderShop(); });
-          row.querySelector('.s-act').addEventListener('change', (e) => { item.actual = Number(e.target.value || 0); saveState(); renderShop(); });
-          list.appendChild(row);
-        });
+              <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Bought Qty</label>
+                  <input type="text" value="${escapeHtml(item.boughtQty)}" placeholder="e.g. 2 kg" class="w-bqty w-full rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5 text-xs font-semibold" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Purchase Date</label>
+                  <input type="date" value="${escapeHtml(item.purchaseDate)}" class="w-pdate w-full rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-1.5 py-1.5 text-[11px] tabular-nums" />
+                </div>
+                <div>
+                  <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Real Cost (₹)</label>
+                  <input type="number" min="0" value="${item.realCost === '' || item.realCost === undefined ? '' : Number(item.realCost)}" placeholder="₹" class="w-rcost w-full rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5 text-xs font-bold tabular-nums" />
+                </div>
+              </div>
+              <div class="flex items-center justify-between pt-0.5 text-[11px]">
+                <span class="text-slate-500">Remaining / Required Again:</span>
+                <span class="font-bold px-2 py-0.5 rounded-full tabular-nums ${rem.done ? 'bg-emerald-50 text-emerald-700 border border-emerald-200' : 'bg-amber-50 text-[#D97706] border border-amber-200'}">${escapeHtml(rem.text)}</span>
+              </div>
+            `;
+            card.querySelector('.w-status').addEventListener('change', (e) => { item.status = e.target.value; saveState(); renderShop(); });
+            card.querySelector('.w-bqty').addEventListener('change', (e) => {
+              item.boughtQty = e.target.value.trim();
+              if (item.boughtQty && !item.purchaseDate) item.purchaseDate = getTodayISO();
+              const check = computeRemaining(item);
+              if (check.done) item.status = 'Bought';
+              else if (item.boughtQty) item.status = 'Partial';
+              saveState();
+              renderShop();
+            });
+            card.querySelector('.w-pdate').addEventListener('change', (e) => { item.purchaseDate = e.target.value; saveState(); });
+            card.querySelector('.w-rcost').addEventListener('change', (e) => {
+              item.realCost = e.target.value === '' ? '' : Number(e.target.value);
+              saveState();
+              renderShop();
+            });
+            list.appendChild(card);
+          });
+        } else {
+          let eqReal = 0, ptReal = 0;
+          state.shop.capex.forEach((it) => {
+            const rc = it.realCost !== '' && it.realCost !== null && it.realCost !== undefined ? Number(it.realCost) : 0;
+            if (it.group === 'Equipment') eqReal += rc;
+            else ptReal += rc;
+          });
+          document.getElementById('capex-equip-real').textContent = `₹${eqReal.toLocaleString('en-IN')}`;
+          document.getElementById('capex-pantry-real').textContent = `₹${ptReal.toLocaleString('en-IN')}`;
+          document.getElementById('capex-total-real').textContent = `₹${(eqReal + ptReal).toLocaleString('en-IN')}`;
+
+          ['Equipment', 'Pantry'].forEach((grp) => {
+            const heading = document.createElement('div');
+            heading.className = 'text-[11px] font-extrabold uppercase tracking-wider text-slate-500 pt-2 px-1';
+            heading.textContent = grp === 'Equipment' ? 'One-Time Equipment (CapEx)' : 'Long-Term Pantry & Masalas';
+            list.appendChild(heading);
+
+            state.shop.capex.filter((i) => i.group === grp).forEach((item) => {
+              const card = document.createElement('div');
+              card.className = `bg-white rounded-2xl border p-3 shadow-sm space-y-2 ${item.status === 'Bought' ? 'border-emerald-200' : item.status === 'Previously Owned' ? 'border-slate-200 bg-slate-50/50' : 'border-[#E2E8F0]'}`;
+              card.innerHTML = `
+                <div class="flex items-start justify-between gap-2">
+                  <div class="min-w-0">
+                    <div class="text-xs font-extrabold text-[#0F172A]">${escapeHtml(item.name)}</div>
+                    <div class="text-[11px] text-slate-500 tabular-nums">Target: ${escapeHtml(item.desired)} · Exp: <strong class="text-[#0F172A]">₹${Number(item.est).toLocaleString('en-IN')}</strong></div>
+                  </div>
+                  <select class="c-status text-[10px] font-bold px-2 py-1 rounded-lg border shrink-0 ${statusPillClass(item.status)}">
+                    <option value="Pending" ${item.status === 'Pending' ? 'selected' : ''}>Pending</option>
+                    <option value="Bought" ${item.status === 'Bought' ? 'selected' : ''}>Bought</option>
+                    <option value="Previously Owned" ${item.status === 'Previously Owned' ? 'selected' : ''}>Previously Owned</option>
+                  </select>
+                </div>
+                <div class="grid grid-cols-3 gap-1.5 text-[11px]">
+                  <div>
+                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Bought Qty</label>
+                    <input type="text" value="${escapeHtml(item.boughtQty)}" placeholder="Qty" class="c-bqty w-full rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5 text-xs font-semibold" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Purchase Date</label>
+                    <input type="date" value="${escapeHtml(item.purchaseDate)}" class="c-pdate w-full rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-1.5 py-1.5 text-[11px] tabular-nums" />
+                  </div>
+                  <div>
+                    <label class="block text-[10px] font-semibold text-slate-500 mb-0.5">Real Cost (₹)</label>
+                    <input type="number" min="0" value="${item.realCost === '' || item.realCost === undefined ? '' : Number(item.realCost)}" placeholder="₹" class="c-rcost w-full rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] px-2 py-1.5 text-xs font-bold tabular-nums" />
+                  </div>
+                </div>
+              `;
+              card.querySelector('.c-status').addEventListener('change', (e) => {
+                item.status = e.target.value;
+                if (item.status === 'Previously Owned' && (item.realCost === '' || item.realCost === undefined)) item.realCost = 0;
+                saveState(); renderShop();
+              });
+              card.querySelector('.c-bqty').addEventListener('change', (e) => { item.boughtQty = e.target.value.trim(); saveState(); });
+              card.querySelector('.c-pdate').addEventListener('change', (e) => { item.purchaseDate = e.target.value; saveState(); });
+              card.querySelector('.c-rcost').addEventListener('change', (e) => {
+                item.realCost = e.target.value === '' ? '' : Number(e.target.value);
+                saveState(); renderShop();
+              });
+              list.appendChild(card);
+            });
+          });
+        }
       }
 
-      // --- Profile ---
       function renderProfile() {
         document.getElementById('prof-name').value = state.profile.name || '';
         document.getElementById('prof-email').value = state.profile.email || '';
@@ -1003,7 +1167,7 @@
         });
       }
 
-      // --- Events ---
+      // --- Event Bindings ---
       document.querySelectorAll('.nav-btn').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
       document.getElementById('btn-quick-sync').addEventListener('click', () => setTab('profile'));
       document.getElementById('cal-prev').addEventListener('click', () => { state.calMonth -= 1; if (state.calMonth < 1) { state.calMonth = 12; state.calYear -= 1; } saveState(); renderCalendar(); });
@@ -1031,21 +1195,8 @@
         }
         const sid = document.getElementById('cw-session').value;
         const target = state.customDays[state.currentDate].sessions.find((s) => s.id === sid);
-        if (target) {
-          target.exercises.push({
-            name: document.getElementById('cw-name').value.trim(),
-            sets: Number(document.getElementById('cw-sets').value || 3),
-            target: document.getElementById('cw-target').value.trim() || '10 reps',
-            rest: Number(document.getElementById('cw-rest').value || 60),
-            type: sid === 's4' ? 'supine' : 'push',
-            cue: 'Custom movement — controlled tempo.'
-          });
-        }
-        saveState();
-        e.target.reset();
-        document.getElementById('custom-workout-modal').classList.add('hidden');
-        renderToday();
-        showToast('Custom exercise added');
+        if (target) target.exercises.push({ name: document.getElementById('cw-name').value.trim(), sets: Number(document.getElementById('cw-sets').value || 3), target: document.getElementById('cw-target').value.trim() || '10 reps', rest: Number(document.getElementById('cw-rest').value || 60), type: sid === 's4' ? 'supine' : 'push', cue: 'Custom movement — controlled tempo.' });
+        saveState(); e.target.reset(); document.getElementById('custom-workout-modal').classList.add('hidden'); renderToday(); showToast('Custom exercise added');
       });
 
       document.getElementById('btn-open-copy-day').addEventListener('click', () => {
@@ -1058,13 +1209,7 @@
           btn.type = 'button';
           btn.className = 'w-full text-left rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-3 text-xs font-bold hover:border-[#0F766E]';
           btn.textContent = `${src.prettyDate} — ${src.label}`;
-          btn.addEventListener('click', () => {
-            state.customDays[state.currentDate] = { label: `Copied: ${src.label}`, sessions: JSON.parse(JSON.stringify(src.sessions)) };
-            saveState();
-            document.getElementById('copy-day-modal').classList.add('hidden');
-            renderToday();
-            showToast(`Copied ${srcDate}`);
-          });
+          btn.addEventListener('click', () => { state.customDays[state.currentDate] = { label: `Copied: ${src.label}`, sessions: JSON.parse(JSON.stringify(src.sessions)) }; saveState(); document.getElementById('copy-day-modal').classList.add('hidden'); renderToday(); showToast(`Copied ${srcDate}`); });
           list.appendChild(btn);
         });
         document.getElementById('copy-day-modal').classList.remove('hidden');
@@ -1075,20 +1220,9 @@
       document.getElementById('runner-redo-set').addEventListener('click', () => { runner.inRest = false; renderRunner(); showToast('Set reset'); });
       document.getElementById('runner-complete-set').addEventListener('click', () => {
         const ex = runner.sess.exercises[runner.exIdx];
-        if (runner.setIdx < ex.sets) {
-          runner.setIdx += 1;
-          runner.inRest = true;
-          runner.restSec = ex.rest || 60;
-          renderRunner();
-        } else if (runner.exIdx + 1 < runner.sess.exercises.length) {
-          runner.exIdx += 1;
-          runner.setIdx = 1;
-          runner.inRest = true;
-          runner.restSec = ex.rest || 60;
-          renderRunner();
-        } else {
-          finishRunner();
-        }
+        if (runner.setIdx < ex.sets) { runner.setIdx += 1; runner.inRest = true; runner.restSec = ex.rest || 60; renderRunner(); }
+        else if (runner.exIdx + 1 < runner.sess.exercises.length) { runner.exIdx += 1; runner.setIdx = 1; runner.inRest = true; runner.restSec = ex.rest || 60; renderRunner(); }
+        else finishRunner();
       });
       document.getElementById('rest-plus-15').addEventListener('click', () => { runner.restSec += 15; renderRunner(); });
       document.getElementById('rest-plus-30').addEventListener('click', () => { runner.restSec += 30; renderRunner(); });
@@ -1102,36 +1236,28 @@
       document.getElementById('close-add-recipe').addEventListener('click', () => document.getElementById('add-recipe-modal').classList.add('hidden'));
       document.getElementById('add-recipe-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        state.recipes.unshift({
-          id: `r_${Date.now()}`,
-          title: document.getElementById('rec-title').value.trim(),
-          cat: document.getElementById('rec-cat').value,
-          url: document.getElementById('rec-url').value.trim(),
-          induction: document.getElementById('rec-induction').value.trim() || 'Cook until done.',
-          airfryer: document.getElementById('rec-airfryer').value.trim() || '180°C until done.'
-        });
-        saveState();
-        e.target.reset();
-        document.getElementById('add-recipe-modal').classList.add('hidden');
-        renderRecipes();
-        showToast('Recipe saved');
+        state.recipes.unshift({ id: `r_${Date.now()}`, title: document.getElementById('rec-title').value.trim(), cat: document.getElementById('rec-cat').value, url: document.getElementById('rec-url').value.trim(), induction: document.getElementById('rec-induction').value.trim() || 'Cook until done.', airfryer: document.getElementById('rec-airfryer').value.trim() || '180°C until done.' });
+        saveState(); e.target.reset(); document.getElementById('add-recipe-modal').classList.add('hidden'); renderRecipes(); showToast('Recipe saved');
       });
 
       document.querySelectorAll('.shop-tab-btn').forEach((b) => b.addEventListener('click', () => { state.shopTab = b.dataset.shopTab; saveState(); renderShop(); }));
+      document.getElementById('btn-open-add-shop').addEventListener('click', () => document.getElementById('add-shop-modal').classList.remove('hidden'));
+      document.getElementById('close-add-shop').addEventListener('click', () => document.getElementById('add-shop-modal').classList.add('hidden'));
       document.getElementById('add-shop-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        state.shop[state.shopTab].push({
-          id: `s_${Date.now()}`,
+        const target = state.shopTab === 'veg' ? 'veg' : 'nonveg';
+        state.shop[target].unshift({
+          id: `custom_${Date.now()}`,
           name: document.getElementById('shop-item-name').value.trim(),
-          qty: document.getElementById('shop-item-qty').value.trim() || '1 unit',
-          exp: Number(document.getElementById('shop-item-exp').value || 0),
-          actual: 0,
-          done: false
+          cat: document.getElementById('shop-item-cat').value.trim() || 'Custom',
+          desired: document.getElementById('shop-item-qty').value.trim() || '1 unit',
+          est: Number(document.getElementById('shop-item-est').value || 0),
+          boughtQty: '',
+          purchaseDate: '',
+          realCost: '',
+          status: 'Pending'
         });
-        saveState();
-        e.target.reset();
-        renderShop();
-        showToast('Item added');
+        saveState(); e.target.reset(); document.getElementById('add-shop-modal').classList.add('hidden'); renderShop(); showToast('Custom item added');
       });
 
       document.getElementById('btn-save-profile').addEventListener('click', () => {
@@ -1139,62 +1265,43 @@
         state.profile.email = document.getElementById('prof-email').value.trim();
         state.profile.height = Number(document.getElementById('prof-height').value || 176);
         state.profile.goal = document.getElementById('prof-goal').value.trim();
-        saveState();
-        renderProfile();
-        showToast('Profile saved');
+        saveState(); renderProfile(); showToast('Profile saved');
       });
 
       document.getElementById('body-log-form').addEventListener('submit', (e) => {
         e.preventDefault();
-        state.bodyLogs.push({
-          date: document.getElementById('body-date').value,
-          weight: Number(document.getElementById('body-weight').value),
-          waist: document.getElementById('body-waist').value ? Number(document.getElementById('body-waist').value) : '',
-          neck: document.getElementById('body-neck').value ? Number(document.getElementById('body-neck').value) : ''
-        });
-        saveState();
-        e.target.reset();
-        renderProfile();
-        showToast('Measurement logged');
+        state.bodyLogs.push({ date: document.getElementById('body-date').value, weight: Number(document.getElementById('body-weight').value), waist: document.getElementById('body-waist').value ? Number(document.getElementById('body-waist').value) : '', neck: document.getElementById('body-neck').value ? Number(document.getElementById('body-neck').value) : '' });
+        saveState(); e.target.reset(); renderProfile(); showToast('Measurement logged');
       });
 
       document.getElementById('btn-sync-sheet').addEventListener('click', async () => {
         const url = document.getElementById('webhook-url').value.trim();
-        state.webhookUrl = url;
-        saveState();
+        state.webhookUrl = url; saveState();
         if (!url) { showToast('Paste your Apps Script /exec URL first', true); return; }
         const dayData = ensureDayData(state.currentDate);
         const sessions = Object.values(dayData.sessions || {});
-        const activeMin = (sessions.reduce((a, s) => a + (s.activeSec || 0), 0) / 60).toFixed(1);
-        const totalMin = (sessions.reduce((a, s) => a + (s.totalSec || 0), 0) / 60).toFixed(1);
         try {
           await fetch(url, {
-            method: 'POST',
-            mode: 'no-cors',
-            headers: { 'Content-Type': 'application/json' },
+            method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({
               date: state.currentDate,
               status: `${sessions.filter((s) => s.done).length}/4 Done`,
-              activeMin,
-              totalMin,
+              activeMin: (sessions.reduce((a, s) => a + (s.activeSec || 0), 0) / 60).toFixed(1),
+              totalMin: (sessions.reduce((a, s) => a + (s.totalSec || 0), 0) / 60).toFixed(1),
               notes: dayData.notes || '',
               profile: state.profile
             })
           });
           showToast('Synced to Google Sheet webhook');
-        } catch (err) {
-          showToast('Sync failed — check URL', true);
-        }
+        } catch (err) { showToast('Sync failed — check URL', true); }
       });
 
       document.getElementById('btn-export-json').addEventListener('click', () => {
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `recompose-rebuild-v1.2-${getTodayISO()}.json`;
-        a.click();
-        URL.revokeObjectURL(a.href);
-        showToast('JSON backup exported');
+        a.download = `recompose-rebuild-v1.3-${getTodayISO()}.json`;
+        a.click(); URL.revokeObjectURL(a.href); showToast('JSON backup exported');
       });
 
       document.getElementById('import-json-input').addEventListener('change', (e) => {
@@ -1202,16 +1309,8 @@
         if (!file) return;
         const reader = new FileReader();
         reader.onload = () => {
-          try {
-            const parsed = JSON.parse(String(reader.result || '{}'));
-            state = { ...createDefaultState(), ...parsed };
-            saveState();
-            renderToday();
-            renderProfile();
-            showToast('Backup imported');
-          } catch (err) {
-            showToast('Invalid JSON file', true);
-          }
+          try { state = { ...createDefaultState(), ...JSON.parse(String(reader.result || '{}')) }; saveState(); renderToday(); renderShop(); renderProfile(); showToast('Backup imported'); }
+          catch (err) { showToast('Invalid JSON file', true); }
         };
         reader.readAsText(file);
       });
