@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="theme-color" content="#0F766E" />
-  <title>Recompose Rebuild Yourself — v1.3</title>
+  <title>Recompose Rebuild Yourself — v1.4</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
@@ -55,7 +55,7 @@
         <div class="w-8 h-8 rounded-xl bg-[#0F766E] text-white flex items-center justify-center font-extrabold text-sm shrink-0">R</div>
         <div class="flex items-center gap-1.5 min-w-0">
           <h1 class="text-sm font-extrabold tracking-tight text-[#0F172A] truncate">Recompose Rebuild Yourself</h1>
-          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-[#0F766E] border border-teal-200 shrink-0">v1.3</span>
+          <span class="text-[10px] font-bold px-1.5 py-0.5 rounded-md bg-teal-50 text-[#0F766E] border border-teal-200 shrink-0">v1.4</span>
         </div>
       </div>
       <button id="btn-quick-sync" type="button" class="text-[11px] font-bold px-2.5 py-1.5 rounded-lg bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] hover:border-[#0F766E] hover:text-[#0F766E] transition shrink-0">
@@ -105,10 +105,15 @@
       <div id="selected-day-card" class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-3">
         <div class="flex items-start justify-between gap-2">
           <div>
-            <div id="selected-date-title" class="text-base font-extrabold text-[#0F172A]">Thu, Dec 31, 2026</div>
-            <div id="day-meta" class="text-xs font-semibold text-[#0F766E]">No Workout Mapped — Unscheduled Date</div>
+            <div id="selected-date-title" class="text-base font-extrabold text-[#0F172A]">Fri, Jan 1, 2027</div>
+            <div id="day-meta" class="text-xs font-semibold text-[#0F766E]">Month 1 · Lower B</div>
           </div>
-          <span id="selected-day-badge" class="text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0">Unscheduled</span>
+          <select id="day-status-select" aria-label="Day Status" class="text-[10px] font-bold px-2 py-1 rounded-full border bg-slate-100 text-slate-700 border-slate-300 shrink-0">
+            <option value="Not Started">Not Started</option>
+            <option value="Completed">Completed</option>
+            <option value="Modified">Modified</option>
+            <option value="Rest Day">Rest Day</option>
+          </select>
         </div>
 
         <div id="mapped-day-actions" class="hidden space-y-2">
@@ -170,7 +175,7 @@
     <section id="view-meals" class="hidden space-y-4">
       <div class="rounded-2xl bg-teal-50 border border-teal-200 p-3 text-xs text-[#0F172A] space-y-1">
         <p class="font-bold text-[#0F766E]">Post-Gallbladder &amp; Prep Guardrails</p>
-        <p>Target ~2,800 kcal · ~12–16 g fat/meal · <strong>Plain Greek yogurt only</strong> (no regular curd) · Cool 20–30 min before sealing meal-prep boxes (2–3 days max at ≤4°C).</p>
+        <p>Target ~2,800 kcal · ~12–18 g fat/meal · <strong>30–40 g yogurt masking</strong> (with 15 g PB + honey) until 700 g tub finishes · Dinner brown rice swapped to <strong>105 g savory rolled oats</strong> · Bread dropped for <strong>poha / sooji cheela</strong>.</p>
       </div>
 
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-3.5 shadow-sm flex flex-wrap items-center justify-between gap-2">
@@ -316,6 +321,12 @@
 
       <div class="bg-white rounded-2xl border border-[#E2E8F0] p-4 shadow-sm space-y-3">
         <h2 class="text-sm font-extrabold text-[#0F172A]">Google Sheets Webhook &amp; Backup</h2>
+        <div class="rounded-xl bg-teal-50/70 border border-teal-200 p-2.5 text-[11px] text-[#0F172A] space-y-1">
+          <div class="font-bold text-[#0F766E]">Option 2 — Dual-Sheet Separation Active</div>
+          <div>• <strong>Workouts:</strong> 3-Month Hybrid Workout &amp; Mobility Tracker (Jan–Mar 2027)</div>
+          <div>• <strong>Food &amp; Shop:</strong> Lean Bulk Meal Prep, Recipes &amp; Shopping Tracker (Jan–Feb 2027)</div>
+          <div class="text-slate-500">Sync appends logs to <strong>App Sync Log</strong> via your Apps Script Web App URL.</div>
+        </div>
         <input id="webhook-url" type="url" placeholder="https://script.google.com/macros/s/.../exec"
           class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-xs font-mono" />
         <div class="grid grid-cols-3 gap-2">
@@ -447,6 +458,10 @@
           <button id="rest-skip" type="button" class="py-2 rounded-xl bg-[#D97706] text-white text-xs font-bold">Skip Rest</button>
         </div>
       </div>
+      <div>
+        <label for="runner-actuals" class="block text-[11px] font-bold text-slate-600 mb-1">What I Did (Actuals)</label>
+        <input id="runner-actuals" type="text" placeholder="e.g., 30 kg × 10 clean, 1–2 RIR" class="w-full rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] px-3 py-2 text-xs font-semibold focus:outline-none focus:border-[#0F766E]" />
+      </div>
       <div class="grid grid-cols-2 gap-2.5">
         <button id="runner-redo-set" type="button" class="py-3 rounded-xl bg-[#F8FAFC] border border-[#E2E8F0] text-[#0F172A] font-bold text-xs">Redo Set</button>
         <button id="runner-complete-set" type="button" class="py-3 rounded-xl bg-[#0F766E] text-white font-extrabold text-xs">Complete Set / Next</button>
@@ -479,34 +494,32 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'recompose_rebuild_v1_3';
+      const STORAGE_KEY = 'recompose_rebuild_v1_4';
 
       const MEAL_TEMPLATES = {
         nonveg: [
-          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 200 ml skim milk + 40 g oats + 100 g Greek yogurt + honey', stretch: 'Same + 1/2 scoop whey (Month 2)' },
-          { id: 'm2', slot: '9:00 AM', title: 'Breakfast', base: '2 whole eggs + 4 egg whites + 100 g Greek yogurt + 1 apple', stretch: '+4 egg whites' },
-          { id: 'm3', slot: '12:30 PM', title: 'Lunch Batch', base: '180 g cooked chicken breast + 90 g raw brown rice + mixed veggies', stretch: '+65 g raw chicken breast' },
-          { id: 'm4', slot: '3:30 PM', title: 'Poha & Yogurt Bowl', base: '70 g poha + 120 g plain Greek yogurt + 1 banana + 15 g peanuts', stretch: '+50 g Greek yogurt' },
-          { id: 'm5', slot: '7:30 PM', title: 'Dinner Batch', base: '160 g chicken breast + 105 g rolled oats (or brown rice) + veggies', stretch: '+65 g raw chicken breast' }
+          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 200 ml skim milk + 40 g oats + 30–40 g Greek yogurt + 15 g PB + honey (masks tang)', stretch: 'Same + 1/2 scoop whey (Month 2)' },
+          { id: 'm2', slot: '9:00 AM', title: 'Breakfast (No Bread)', base: '2 whole eggs + 4 egg whites (omelet/boiled) + +60 g extra poha OR 55 g sooji/rava cheela + 1 apple', stretch: '+4 egg whites' },
+          { id: 'm3', slot: '1:00 PM', title: 'Chicken Rice Bowl', base: '180 g cooked chicken breast + 90 g raw brown rice + mixed veggies', stretch: '+65 g raw chicken breast' },
+          { id: 'm4', slot: '3:30 PM', title: 'Poha & Yogurt/Paneer Bowl', base: '70 g poha + 120 g Greek yogurt (or 70–80 g low-fat paneer swap) + 1 banana + 15 g peanuts', stretch: '+50 g yogurt or +30 g paneer' },
+          { id: 'm5', slot: '8:00 PM', title: 'Chicken & Savory Rolled Oats', base: '160 g chicken breast + 105 g savory masala rolled oats (induction 4–5 min) + veggies', stretch: '+65 g raw chicken breast' }
         ],
         veg: [
-          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 200 ml skim milk + 40 g oats + 100 g Greek yogurt + honey', stretch: 'Same + 1/2 scoop whey (Month 2)' },
-          { id: 'm2', slot: '9:00 AM', title: 'Breakfast', base: '60 g masala oats/poha + 150 g Greek yogurt + 1 apple', stretch: '+50 g Greek yogurt' },
-          { id: 'm3', slot: '12:30 PM', title: 'Lunch Batch', base: '150 g low-fat paneer + 90 g raw rice + moong dal', stretch: '+60 g low-fat paneer' },
-          { id: 'm4', slot: '3:30 PM', title: 'Snack', base: '1 apple/pear + 150 g Greek yogurt + 15 g peanuts', stretch: '+1 scoop whey (Month 2)' },
-          { id: 'm5', slot: '7:30 PM', title: 'Dinner Batch', base: '50 g soya chunks or 120 g paneer + veggies + rice/oats', stretch: '+40 g paneer' }
+          { id: 'm1', slot: '6:30 AM', title: 'Pre-Gym Shake', base: '1 banana + 200 ml skim milk + 40 g oats + 30–40 g Greek yogurt + 15 g PB + honey', stretch: 'Same + 1/2 scoop whey (Month 2)' },
+          { id: 'm2', slot: '9:00 AM', title: 'Breakfast (No Bread)', base: '60 g masala poha or 55 g sooji/rava cheela + 150 g yogurt / 70 g low-fat paneer + 1 apple', stretch: '+50 g yogurt or +30 g paneer' },
+          { id: 'm3', slot: '1:00 PM', title: 'Paneer & Rice Bowl', base: '150 g low-fat paneer + 90 g raw rice + moong dal', stretch: '+60 g low-fat paneer' },
+          { id: 'm4', slot: '3:30 PM', title: 'Snack', base: '1 apple/pear + 150 g Greek yogurt (or 70 g paneer) + 15 g peanuts', stretch: '+1 scoop whey (Month 2)' },
+          { id: 'm5', slot: '8:00 PM', title: 'Soya / Paneer & Savory Oats', base: '50 g soya chunks or 120 g paneer + veggies + 105 g savory rolled oats', stretch: '+40 g paneer' }
         ]
       };
 
       const DEFAULT_RECIPES = [
-        { id: 'r1', title: 'Lemon-Pepper Herb Chicken', cat: 'Chicken', url: '', induction: 'Marinate 1 kg breast with 100 g Greek yogurt, 1.5 tsp ginger-garlic, 1 tsp salt, pepper, oregano, haldi, lemon. Sear 6–7 min/side.', airfryer: '180°C for 14 min (or Ninja Combi Crisp), flip at 8 min.' },
-        { id: 'r2', title: 'Tandoori Chicken', cat: 'Chicken', url: '', induction: '120 g Greek yogurt, Kashmiri chilli, garam masala, dhania, jeera, kasuri methi. Pan-sear covered 12–14 min.', airfryer: '180°C for 15 min with light oil spray.' },
-        { id: 'r3', title: 'Tomato-Salsa Chicken', cat: 'Chicken', url: '', induction: 'Simmer cubed breast in tomato puree, garlic, cumin, and herbs for 12 min.', airfryer: '180°C for 13 min, toss with warm puree.' },
-        { id: 'r4', title: 'Tandoori Low-Fat Paneer', cat: 'Paneer', url: '', induction: 'Marinate cubes in Greek yogurt + tandoori spices 15 min; sear 2–3 min/side.', airfryer: '180°C for 10 min, flip once.' },
-        { id: 'r5', title: 'Tomato Paneer Bhurji', cat: 'Paneer', url: '', induction: 'Crumble paneer into onion-tomato-capsicum masala; cook 6 min.', airfryer: 'Roast capsicum at 180°C for 8 min, fold in paneer.' },
-        { id: 'r6', title: 'Soya Chunk Masala', cat: 'Plant', url: '', induction: 'Boil & squeeze soya chunks; simmer in masala gravy 8 min.', airfryer: 'Crisp squeezed chunks at 180°C for 8 min before tossing.' },
-        { id: 'r7', title: 'Lemon Moong Dal', cat: 'Plant', url: '', induction: 'Cook moong dal with haldi & jeera; finish with lemon.', airfryer: 'Optional cumin/garlic garnish.' },
-        { id: 'r8', title: 'Banana-Oat Shake / Bowl', cat: 'Shake', url: '', induction: 'Soak or blend 1 banana, 200 ml skim milk, 40 g oats, 100 g Greek yogurt, honey.', airfryer: 'N/A — cold/room-temp.' }
+        { id: 'r1', title: 'Tandoori Yogurt Chicken', cat: 'Chicken', url: '', induction: 'Marinate 1 kg breast with 150–200 g Greek yogurt, ginger-garlic, Kashmiri chilli, garam masala, dhania, jeera, kasuri methi, lemon. Pan-sear covered 12–14 min.', airfryer: 'Ninja Combi / Air Fryer 180°C for 15 min with light oil spray (zero raw dahi taste).' },
+        { id: 'r2', title: 'Lemon-Pepper Chicken', cat: 'Chicken', url: '', induction: 'Marinate 1 kg breast with 100 g Greek yogurt, 1.5 tsp ginger-garlic, salt, pepper, oregano, haldi, lemon. Sear 6–7 min/side.', airfryer: 'Ninja Combi Crisp 180°C for 14 min, flip at 8 min.' },
+        { id: 'r3', title: 'Savory Masala Rolled Oats', cat: 'Plant', url: '', induction: 'Simmer 105 g rolled oats in ~280 ml water with turmeric, cumin, salt, chopped tomatoes/veggies for 4–5 min on induction.', airfryer: 'Top with reheated batch chicken or crispy soya chunks.' },
+        { id: 'r4', title: 'Poha & Paneer/Yogurt', cat: 'Paneer', url: '', induction: 'Temper mustard seeds, curry leaves, green chilli, haldi in 1 tsp oil; toss rinsed 70 g poha + lemon. Top with sautéed 70–80 g low-fat paneer (or 120 g Greek yogurt).', airfryer: 'Optional: Air-fry marinated paneer cubes 180°C 8 min.' },
+        { id: 'r5', title: 'Egg-Sooji (Rava) Cheela', cat: 'Shake', url: '', induction: 'Whisk 55 g roasted sooji with 2 whole eggs + 4 egg whites, onion, coriander, turmeric, salt; cook 2 thin pancakes on non-stick pan for 4 min.', airfryer: 'N/A — best crisp on non-stick pan.' },
+        { id: 'r6', title: 'Banana-Oat PB Shake (Reduced Yogurt)', cat: 'Shake', url: '', induction: 'Mix 30–40 g Greek yogurt + 15 g peanut butter + honey first until smooth; blend/soak with 200 ml skim milk, 40 g oats, 1 banana.', airfryer: 'N/A — cold/room-temp.' }
       ];
 
       const EVERY_WEEK_ITEMS = [
@@ -687,7 +700,8 @@
       }
 
       function ensureDayData(dateStr) {
-        if (!state.days[dateStr]) state.days[dateStr] = { sessions: {}, notes: '' };
+        if (!state.days[dateStr]) state.days[dateStr] = { sessions: {}, notes: '', status: 'Not Started', actuals: {} };
+        if (!state.days[dateStr].actuals) state.days[dateStr].actuals = {};
         return state.days[dateStr];
       }
 
@@ -707,75 +721,174 @@
         const isTravel = month === 2 && day >= 1 && day <= 7;
         const isRest = dow === 0;
         const isMobility = dow === 3 || dow === 6;
+        const isMonth3 = month === 3;
+        const isMonth2Regular = month === 2 && !isTravel;
         const splitMap = { 1: 'Upper A', 2: 'Lower A', 3: 'Mobility & Cardio', 4: 'Upper B', 5: 'Lower B', 6: 'Mobility & Cardio', 0: 'Rest Day' };
-        const phase = month === 1 ? 'Month 1' : month === 2 ? 'Month 2' : 'Month 3';
-        const sets = month === 1 ? 3 : 4;
+        const phase = month === 1 ? 'Month 1' : isTravel ? 'Month 2 (Travel Swap)' : month === 2 ? 'Month 2' : 'Month 3 (Peak)';
 
-        const warmup = isRest
-          ? [{ name: 'Gentle Walk & Breathing', sets: 1, target: '5 min', rest: 30, type: 'supine', cue: 'Easy nasal breathing.' }]
-          : (dow === 2 || dow === 5)
-            ? [
-                { name: '90/90 Hip Switches', sets: 2, target: '8/side', rest: 30, type: 'split', cue: 'Tall spine, smooth rotation.' },
-                { name: 'Leg Swings', sets: 2, target: '10/side', rest: 30, type: 'split', cue: 'Control front and lateral swings.' },
-                { name: 'Deep Asian Squat / Ankle Rocks', sets: 2, target: '30s', rest: 30, type: 'split', cue: 'Heels grounded, gentle knee track.' },
-                { name: 'Active Hamstring Sweeps', sets: 2, target: '8/side', rest: 30, type: 'split', cue: 'Hinge from hips, no bouncing.' },
-                { name: 'Inchworms', sets: 2, target: '5 reps', rest: 30, type: 'push', cue: 'Brace core in plank before walking back.' }
-              ]
-            : [
-                { name: 'Thoracic Open-Books', sets: 2, target: '8/side', rest: 30, type: 'split', cue: 'Follow hand with eyes.' },
-                { name: 'Wrist Mobility Rocks', sets: 2, target: '10 reps', rest: 30, type: 'push', cue: 'Warm wrists for press & flip prep.' },
-                { name: '90/90 Hip Switches', sets: 2, target: '8/side', rest: 30, type: 'split', cue: 'Smooth hip capsule control.' }
-              ];
-
-        const home = isTravel
-          ? [
-              { name: 'Tempo Push-Ups', sets: 3, target: '10–15 reps', rest: 60, type: 'push', cue: '3s lower, 1s press.' },
-              { name: 'Pike Push-Ups', sets: 3, target: '8–12 reps', rest: 60, type: 'push', cue: 'Hips high, head between arms.' },
-              { name: 'Split Squats', sets: 3, target: '10/leg', rest: 60, type: 'squat', cue: 'Vertical torso, pain-free depth.' },
-              { name: 'Hollow-Body Hold', sets: 3, target: '25–35s', rest: 45, type: 'core', cue: 'Lower back glued to floor.' }
-            ]
-          : isMobility
-            ? [
-                { name: 'Zone-2 Cardio (Brisk Walk/Cycle)', sets: 1, target: '25 min', rest: 45, type: 'squat', cue: 'Conversational pace.' },
-                { name: 'Half-Split Active Hold', sets: 2, target: '30s/side', rest: 45, type: 'split', cue: 'Contract quad to release hamstring.' }
-              ]
-            : [
-                { name: 'Elevated Push-Ups', sets: 2, target: '12–15 reps', rest: 60, type: 'push', cue: 'Elbows ~45°.' },
-                { name: 'Hollow-Body Hold', sets: 3, target: '25–35s', rest: 45, type: 'core', cue: 'Flip-tuck core tension.' }
-              ];
-
-        const gym = (isTravel || isMobility || isRest) ? [] : (dow === 1 || dow === 4)
-          ? [
-              { name: 'Incline Smith / DB Press', sets, target: '8–12 reps', rest: 90, type: 'push', cue: 'Scapulae pinned, 1–2 RIR.' },
-              { name: 'Dead-Hang Pull-Ups to Chest', sets, target: '5–8 reps', rest: 90, type: 'pull', cue: 'Full hang to sternum.' },
-              { name: 'Chest-Supported Lateral Raises', sets, target: '12–15 reps', rest: 60, type: 'push', cue: 'Lead with elbows.' },
-              { name: 'Cable Rows', sets, target: '10–12 reps', rest: 75, type: 'pull', cue: 'Pause 1s at lower ribs.' },
-              { name: 'Incline Kelso Shrugs', sets, target: '10–12 reps', rest: 60, type: 'pull', cue: 'Retract without neck strain.' }
-            ]
-          : [
-              { name: 'Barbell / Goblet Squat', sets, target: '8–12 reps', rest: 105, type: 'squat', cue: 'Brace, stop before knee pain.' },
-              { name: 'Romanian Deadlifts (RDL)', sets, target: '8–10 reps', rest: 90, type: 'squat', cue: 'Soft knees, hamstring stretch.' },
-              { name: 'Straight-Leg Calf Raises', sets, target: '12–15 reps', rest: 60, type: 'squat', cue: 'Full pause top & bottom.' },
-              { name: 'Lateral Raise Superset', sets: 3, target: '12–15 + drop', rest: 60, type: 'push', cue: 'Controlled side-delt burnout.' }
-            ];
-
-        const recovery = [
-          { name: 'Legs-Up-the-Wall (Viparita Karani)', sets: 1, target: '5 min', rest: 15, type: 'supine', cue: 'Lymphatic & venous return.' },
-          { name: 'Supine Ankle Pumps & Circles', sets: 2, target: '20/side', rest: 15, type: 'supine', cue: 'Pump calf/ankle fluid.' },
-          { name: 'Supine Figure-4', sets: 2, target: '30s/side', rest: 15, type: 'supine', cue: 'External hip decompression.' },
-          { name: 'Knee-to-Chest', sets: 2, target: '30s', rest: 15, type: 'supine', cue: 'Gentle lumbar relief.' },
-          { name: 'Supine Spinal Twist', sets: 2, target: '30s/side', rest: 15, type: 'supine', cue: 'Shoulders grounded.' },
-          { name: 'Happy Baby Pose', sets: 2, target: '30s', rest: 15, type: 'supine', cue: 'Inner thigh & hip release.' },
-          { name: 'Diaphragmatic Belly Breathing', sets: 1, target: '3 min', rest: 0, type: 'supine', cue: 'Slow 4s inhale, 6s exhale.' }
+        const upperWarmup = [
+          { name: 'Arm Circles', sets: 2, target: '15/dir', rest: 20, type: 'push', cue: 'Slow controlled shoulder circles both ways.' },
+          { name: 'Thoracic Open-Books', sets: 2, target: '8/side', rest: 20, type: 'split', cue: 'Follow hand with eyes, hips stacked.' },
+          { name: 'Wrist Mobility Rocks', sets: 2, target: '12 reps', rest: 20, type: 'push', cue: 'Warm wrists gently for push-ups & flip prep.' },
+          { name: 'Scapular Push-Ups', sets: 2, target: '10 reps', rest: 20, type: 'push', cue: 'Straight elbows, protract & retract blades.' },
+          { name: 'Cat-Cow Waves', sets: 2, target: '8 reps', rest: 20, type: 'core', cue: 'Move segment by segment through spine.' }
+        ];
+        const lowerWarmup = [
+          { name: '90/90 Hip Switches', sets: 2, target: '10 reps', rest: 20, type: 'split', cue: 'Tall spine, smooth internal/external rotation.' },
+          { name: 'Leg Swings (F/B & S/S)', sets: 2, target: '12/leg', rest: 20, type: 'split', cue: 'Controlled swings, no lower-back arch.' },
+          { name: 'Deep Asian Squat / Ankle Rocks', sets: 2, target: '30s', rest: 20, type: 'squat', cue: 'Heels down, gentle knee-over-toe rocks.' },
+          { name: 'Active Hamstring Sweeps', sets: 2, target: '8/side', rest: 20, type: 'split', cue: 'Hinge cleanly from hips, no bouncing.' }
+        ];
+        const mobilityWarmup = [
+          { name: "World's Greatest Stretch", sets: 2, target: '5/side', rest: 20, type: 'split', cue: 'Deep lunge, elbow to ankle, rotate chest skyward.' },
+          { name: 'Cossack Squat Shifts', sets: 2, target: '8/side', rest: 20, type: 'split', cue: 'Stay low, toes slightly out.' },
+          { name: 'Dynamic Pigeon Pulses', sets: 2, target: '10/side', rest: 20, type: 'split', cue: 'Smooth glute/hip opener.' },
+          { name: 'Spinal Rolls', sets: 2, target: '8 reps', rest: 20, type: 'core', cue: 'Articulate slowly from chin to pelvis.' }
+        ];
+        const fullRecovery = [
+          { name: 'Legs-Up-the-Wall (Viparita Karani)', sets: 1, target: '3–5 min', rest: 15, type: 'supine', cue: 'Lymphatic & venous return.' },
+          { name: 'Supine Ankle Pumps', sets: 2, target: '20/side', rest: 15, type: 'supine', cue: 'Pump calf/ankle fluid smoothly.' },
+          { name: 'Supine Figure-4', sets: 2, target: '45s/side', rest: 15, type: 'supine', cue: 'External hip & glute decompression.' },
+          { name: 'Knee-to-Chest', sets: 2, target: '45s/side', rest: 15, type: 'supine', cue: 'Gentle lumbar relief.' },
+          { name: 'Supine Spinal Twist', sets: 2, target: '45s/side', rest: 15, type: 'supine', cue: 'Keep both shoulders grounded.' }
         ];
 
+        let warmup = [], home = [], gym = [], recovery = fullRecovery;
+        let wSub = '~10–12 min', hSub = '~15 min', gSub = isMonth3 ? '~55 min' : '~45 min', rSub = '~18–20 min';
+
+        if (isRest) {
+          wSub = '~5 min'; hSub = 'Light walk'; gSub = '0 min — Rest'; rSub = '~8 min';
+          warmup = [{ name: 'Gentle Joint Circles', sets: 1, target: '5 min', rest: 0, type: 'split', cue: 'Easy blood flow only.' }];
+          home = [{ name: 'Light Walking', sets: 1, target: '15–20 min', rest: 0, type: 'squat', cue: 'Relaxed pace.' }];
+          gym = [];
+          recovery = [
+            { name: 'Legs-Up-the-Wall (Optional)', sets: 1, target: '5 min', rest: 0, type: 'supine', cue: 'Optional lymphatic reset.' },
+            { name: 'Diaphragmatic Belly Breathing', sets: 1, target: '3 min', rest: 0, type: 'supine', cue: 'Slow 4s inhale, 6s exhale.' }
+          ];
+        } else if (isTravel) {
+          gSub = '0 min — Travel Swap (Zero Equipment)';
+          hSub = isMobility ? '~30 min Travel Mobility' : '~35 min Zero-Equipment';
+          if (dow === 1) { // Feb 1 Mon Upper A
+            warmup = upperWarmup;
+            home = [
+              { name: 'Tempo Push-Ups', sets: 4, target: '12–15 reps (3s lower)', rest: 60, type: 'push', cue: '3s controlled descent, strong lockout.' },
+              { name: 'Pike Push-Ups', sets: 3, target: '8–10 reps', rest: 60, type: 'push', cue: 'Hips high, head travels forward.' },
+              { name: 'Towel Isometric Rows', sets: 3, target: '30s hold', rest: 45, type: 'pull', cue: 'Pull towel tight against sturdy anchor.' },
+              { name: 'Forearm Plank', sets: 3, target: '35s', rest: 45, type: 'core', cue: 'Squeeze glutes & ribs down.' }
+            ];
+          } else if (dow === 2) { // Feb 2 Tue Lower A
+            warmup = lowerWarmup;
+            home = [
+              { name: 'Controlled Bodyweight Squats', sets: 3, target: '20 reps', rest: 60, type: 'squat', cue: 'Smooth tempo, pain-free depth.' },
+              { name: 'Single-Leg Glute Bridges', sets: 3, target: '12/leg', rest: 45, type: 'supine', cue: 'Pause 1s at top squeeze.' },
+              { name: 'Wall Sit', sets: 3, target: '35–45s', rest: 60, type: 'squat', cue: 'Back flat against wall, quads engaged.' },
+              { name: 'Half-Split Active Holds', sets: 2, target: '30s/side', rest: 30, type: 'split', cue: 'Contract front quad to release hamstring.' }
+            ];
+          } else if (isMobility) { // Feb 3 Wed / Feb 6 Sat
+            warmup = mobilityWarmup;
+            home = [
+              { name: 'Brisk Walk / Zone-2 Cardio', sets: 1, target: '25–30 min', rest: 0, type: 'squat', cue: 'Conversational pace.' },
+              { name: 'Active Pancake & Front-Split Drills', sets: 3, target: '35s/side', rest: 30, type: 'split', cue: 'Tall spine, active end-range.' },
+              { name: 'Shoulder / Bridge Wall Walks', sets: 2, target: '6 reps', rest: 45, type: 'push', cue: 'Open thoracic spine gently.' }
+            ];
+          } else if (dow === 4) { // Feb 4 Thu Upper B
+            warmup = upperWarmup;
+            home = [
+              { name: 'Decline / Diamond Push-Ups', sets: 3, target: '10–14 reps', rest: 60, type: 'push', cue: 'Keep elbows tucked, solid core.' },
+              { name: 'Towel Isometric Rows', sets: 3, target: '30s hold', rest: 45, type: 'pull', cue: 'Pinch shoulder blades back.' },
+              { name: 'Hollow Body Hold / Dead Bug', sets: 3, target: '35s', rest: 45, type: 'core', cue: 'Lower back glued to floor.' },
+              { name: 'Wrist & Bridge Prep', sets: 2, target: '25s', rest: 30, type: 'push', cue: 'Controlled weight shift into wrists.' }
+            ];
+          } else { // Feb 5 Fri Lower B (Travel)
+            warmup = lowerWarmup;
+            home = [
+              { name: 'Reverse Lunges', sets: 3, target: '12/leg', rest: 60, type: 'squat', cue: 'Soft knee touch, upright torso.' },
+              { name: 'Superman Hold', sets: 3, target: '30s', rest: 45, type: 'core', cue: 'Posterior chain & mid-back activation.' },
+              { name: 'Pogo Hops (Low-Impact)', sets: 2, target: '10 reps', rest: 45, type: 'squat', cue: 'Light springy ankle stiffness.' },
+              { name: 'Wall Sit', sets: 3, target: '40s', rest: 60, type: 'squat', cue: 'Steady breathing.' }
+            ];
+          }
+          gym = [];
+        } else if (dow === 1) { // Upper A (Mon)
+          const gSets = isMonth3 ? 4 : isMonth2Regular ? 4 : 3;
+          warmup = upperWarmup;
+          home = isMonth3 ? [
+            { name: 'Standard / Tempo Push-Ups', sets: 3, target: '15 reps (3s lower)', rest: 60, type: 'push', cue: 'Full ROM, crisp tempo.' },
+            { name: 'Dead-Hang Pull-Ups', sets: 3, target: '6–10 reps', rest: 75, type: 'pull', cue: 'Full hang to chest.' },
+            { name: 'Forearm Plank', sets: 3, target: '40s', rest: 45, type: 'core', cue: 'Brace core & glutes.' }
+          ] : [
+            { name: 'Elevated Push-Ups', sets: 3, target: '10–15 reps (3s lower)', rest: 60, type: 'push', cue: '3s lower, steady drive up.' },
+            { name: 'Forearm Plank', sets: 3, target: '25–30s', rest: 45, type: 'core', cue: 'Neutral spine, squeeze glutes.' }
+          ];
+          gym = [
+            { name: 'Incline Smith / DB Press', sets: gSets, target: isMonth3 ? '8–10 reps (heavier)' : '8–12 reps', rest: 90, type: 'push', cue: 'Scapulae pinned, 1–2 RIR.' },
+            { name: 'Dead-Hang Pull-Ups to Chest', sets: gSets, target: isMonth3 ? '6–10 reps' : '5–8 reps (assisted/eccentric)', rest: 90, type: 'pull', cue: 'Pull chest toward bar.' },
+            { name: 'Chest-Supported Lateral Raises', sets: gSets, target: '12–15 reps', rest: 60, type: 'push', cue: 'Lead with elbows, no momentum.' },
+            ...(isMonth3 ? [] : [{ name: 'Tricep Rope Extensions', sets: 3, target: '10–12 reps', rest: 60, type: 'push', cue: 'Lock elbows by sides, full spread.' }])
+          ];
+        } else if (dow === 2) { // Lower A (Tue)
+          const gSets = isMonth3 ? 4 : isMonth2Regular ? 4 : 3;
+          warmup = lowerWarmup;
+          home = isMonth3 ? [
+            { name: 'Bodyweight Squats', sets: 2, target: '20 reps', rest: 45, type: 'squat', cue: 'Deep controlled groove.' },
+            { name: 'Glute Bridges', sets: 3, target: '15 reps', rest: 45, type: 'supine', cue: 'Strong top pause.' },
+            { name: 'Deep Half-Split Active Holds', sets: 2, target: '40s/side', rest: 30, type: 'split', cue: 'Square hips, tall chest.' }
+          ] : [
+            { name: 'Bodyweight Squats', sets: 2, target: '15 reps', rest: 45, type: 'squat', cue: 'Pain-free depth, heels flat.' },
+            { name: 'Glute Bridges', sets: 3, target: '12 reps', rest: 45, type: 'supine', cue: 'Squeeze glutes at top.' },
+            { name: 'Half-Split Active Holds', sets: 2, target: '30s/side', rest: 30, type: 'split', cue: 'Contract quad gently.' }
+          ];
+          gym = [
+            { name: 'Barbell / Goblet Squat', sets: gSets, target: isMonth3 ? '8–10 reps (heavier)' : '8–10 reps', rest: 105, type: 'squat', cue: 'Brace core, stop before knee pain.' },
+            { name: 'Romanian Deadlifts (RDL)', sets: gSets, target: isMonth3 ? '8–10 reps (heavier)' : '8–10 reps', rest: 90, type: 'squat', cue: 'Soft knees, hinge hips back.' },
+            { name: 'Straight-Leg Calf Raises', sets: gSets, target: '12–15 reps', rest: 60, type: 'squat', cue: 'Pause at bottom & top.' }
+          ];
+        } else if (isMobility) { // Wed & Sat
+          warmup = mobilityWarmup;
+          gSub = '0 min — No Gym (Home & Recovery)';
+          hSub = '~35 min';
+          home = [
+            { name: 'Brisk Walk / Zone-2 Cardio', sets: 1, target: isMonth3 ? '30 min' : '20–30 min', rest: 0, type: 'squat', cue: 'Conversational aerobic pace.' },
+            { name: isMonth3 ? 'Deep Pancake & Front-Split Holds' : 'Active Pancake & Front-Split Drills', sets: 3, target: isMonth3 ? '40s/side' : '30s/side', rest: 30, type: 'split', cue: 'Square hips, breathe into stretch.' },
+            { name: 'Shoulder / Bridge Wall Walks', sets: isMonth3 ? 3 : 2, target: isMonth3 ? '6 reps' : '5 reps', rest: 45, type: 'push', cue: 'Gradual thoracic & shoulder opening.' }
+          ];
+          gym = [];
+        } else if (dow === 4) { // Upper B (Thu)
+          const gSets = isMonth3 ? 4 : isMonth2Regular ? 4 : 3;
+          warmup = upperWarmup;
+          home = [
+            { name: 'Decline / Diamond Push-Ups', sets: 3, target: isMonth3 ? '12 reps' : '8–12 reps', rest: 60, type: 'push', cue: 'Keep body rigid, controlled tempo.' },
+            { name: 'Hollow Body Hold / Dead Bug', sets: 3, target: isMonth3 ? '40s' : '30s', rest: 45, type: 'core', cue: 'Lower back flat on floor.' },
+            { name: 'Wrist & Bridge Prep', sets: 2, target: isMonth3 ? '30s' : '25s', rest: 30, type: 'push', cue: 'Steady wrist conditioning.' }
+          ];
+          gym = [
+            { name: 'Low-Incline Arrow DB Press', sets: gSets, target: isMonth3 ? '8–10 reps (heavier)' : '8–12 reps', rest: 90, type: 'push', cue: 'Elbows ~45° arrow path.' },
+            { name: 'Lean-Forward Cable Flies', sets: gSets, target: '12–15 reps', rest: 60, type: 'push', cue: 'Deep stretch, hug inward.' },
+            { name: 'Incline Kelso Shrugs', sets: gSets, target: '10–12 reps', rest: 60, type: 'pull', cue: 'Retract blades without neck shrug.' },
+            ...(isMonth3 ? [] : [{ name: 'Incline DB Bicep Curls', sets: 3, target: '10–12 reps', rest: 60, type: 'pull', cue: 'Full stretch at bottom.' }])
+          ];
+        } else { // Lower B (Fri — Jan 1, 2027 Day 1)
+          const gSets = isMonth3 ? 4 : isMonth2Regular ? 4 : 3;
+          warmup = lowerWarmup;
+          home = [
+            { name: 'Reverse Lunges', sets: 2, target: '10/leg', rest: 60, type: 'squat', cue: 'Vertical torso, controlled knee.' },
+            { name: 'Superman Hold', sets: 3, target: '25–30s', rest: 45, type: 'core', cue: 'Squeeze upper back & glutes.' },
+            { name: 'Pogo Hops (Low-Impact Knee Prep)', sets: 2, target: '8 reps', rest: 45, type: 'squat', cue: 'Soft springy ankles.' }
+          ];
+          gym = [
+            { name: 'Goblet / Smith / Barbell Squat', sets: gSets, target: '8–10 reps', rest: 105, type: 'squat', cue: 'Stop cleanly before knee discomfort.' },
+            { name: 'Romanian Deadlift (RDL)', sets: gSets, target: '8–10 reps', rest: 90, type: 'squat', cue: 'Strong hamstring stretch, flat back.' },
+            { name: 'Lateral Raise Superset', sets: gSets, target: '12 + burnout', rest: 60, type: 'push', cue: 'Strict control, drop weight for burnout.' }
+          ];
+        }
+
         return {
-          mapped: true, label: `${phase} · ${isTravel ? 'Travel Swap' : splitMap[dow]}`, prettyDate, isTravel, isRest, isMobility,
+          mapped: true, label: `${phase} · ${splitMap[dow]}`, prettyDate, isTravel, isRest, isMobility,
           sessions: [
-            { id: 's1', title: '1. Warm-Up at Home', subtitle: 'Dynamic mobility & split/flip prep', exercises: warmup },
-            { id: 's2', title: '2. Home Exercises', subtitle: isTravel ? 'Zero-equipment travel swap' : 'Calisthenics, core & prep', exercises: home },
-            { id: 's3', title: '3. Gym Exercises', subtitle: gym.length ? `V-Taper, arms & thighs (${sets} sets)` : 'No gym today', exercises: gym },
-            { id: 's4', title: '4. Recovery', subtitle: '15–20 min lying-down lymphatic flow', exercises: recovery }
+            { id: 's1', title: '1. Warm-Up at Home', subtitle: wSub, exercises: warmup },
+            { id: 's2', title: '2. Home Exercises', subtitle: hSub, exercises: home },
+            { id: 's3', title: '3. Gym Exercises', subtitle: gSub, exercises: gym },
+            { id: 's4', title: '4. Recovery', subtitle: rSub, exercises: recovery }
           ]
         };
       }
@@ -846,11 +959,10 @@
         document.getElementById('day-meta').textContent = plan.label;
         document.getElementById('travel-banner').classList.toggle('hidden', !plan.isTravel);
         document.getElementById('daily-notes').value = dayData.notes || '';
-        const badge = document.getElementById('selected-day-badge');
-        if (!plan.mapped) { badge.textContent = 'Unscheduled'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0'; }
-        else if (plan.isTravel) { badge.textContent = 'Travel Swap'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-amber-100 text-[#D97706] shrink-0'; }
-        else if (plan.isRest) { badge.textContent = 'Rest Day'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 shrink-0'; }
-        else { badge.textContent = 'Scheduled'; badge.className = 'text-[10px] font-bold px-2 py-0.5 rounded-full bg-teal-50 text-[#0F766E] border border-teal-200 shrink-0'; }
+        const statusSel = document.getElementById('day-status-select');
+        const currentStatus = dayData.status || (plan.isRest ? 'Rest Day' : 'Not Started');
+        statusSel.value = currentStatus;
+        statusSel.className = `text-[10px] font-bold px-2 py-1 rounded-full border shrink-0 ${currentStatus === 'Completed' ? 'bg-emerald-50 text-emerald-700 border-emerald-300' : currentStatus === 'Modified' ? 'bg-amber-50 text-[#D97706] border-amber-300' : currentStatus === 'Rest Day' ? 'bg-slate-100 text-slate-600 border-slate-300' : 'bg-teal-50 text-[#0F766E] border-teal-200'}`;
         document.getElementById('mapped-day-actions').classList.toggle('hidden', !plan.mapped);
         document.getElementById('unmapped-day-actions').classList.toggle('hidden', plan.mapped);
         let active = 0, total = 0; const done = [], pending = [];
@@ -911,6 +1023,8 @@
         document.getElementById('runner-set-label').textContent = `Set ${runner.setIdx} / ${ex.sets}`;
         document.getElementById('runner-target-label').textContent = ex.target;
         document.getElementById('runner-cue').textContent = ex.cue;
+        const dayData = ensureDayData(state.currentDate);
+        document.getElementById('runner-actuals').value = (dayData.actuals && dayData.actuals[ex.name]) || '';
         document.getElementById('runner-active-clock').textContent = fmtClock(runner.activeSec);
         document.getElementById('runner-rest-box').classList.toggle('hidden', !runner.inRest);
         if (runner.inRest) document.getElementById('runner-rest-clock').textContent = fmtClock(runner.restSec);
@@ -1177,6 +1291,13 @@
       document.getElementById('btn-start-workout').addEventListener('click', openPicker);
       document.getElementById('picker-close').addEventListener('click', () => document.getElementById('picker-modal').classList.add('hidden'));
       document.getElementById('daily-notes').addEventListener('input', (e) => { ensureDayData(state.currentDate).notes = e.target.value; saveState(); });
+      document.getElementById('day-status-select').addEventListener('change', (e) => { ensureDayData(state.currentDate).status = e.target.value; saveState(); renderToday(); showToast(`Status: ${e.target.value}`); });
+      document.getElementById('runner-actuals').addEventListener('input', (e) => {
+        if (!runner) return;
+        const ex = runner.sess.exercises[runner.exIdx];
+        ensureDayData(state.currentDate).actuals[ex.name] = e.target.value;
+        saveState();
+      });
 
       document.getElementById('btn-open-custom-workout').addEventListener('click', () => document.getElementById('custom-workout-modal').classList.remove('hidden'));
       document.getElementById('close-custom-workout').addEventListener('click', () => document.getElementById('custom-workout-modal').classList.add('hidden'));
@@ -1300,7 +1421,7 @@
         const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
         const a = document.createElement('a');
         a.href = URL.createObjectURL(blob);
-        a.download = `recompose-rebuild-v1.3-${getTodayISO()}.json`;
+        a.download = `recompose-rebuild-v1.4-${getTodayISO()}.json`;
         a.click(); URL.revokeObjectURL(a.href); showToast('JSON backup exported');
       });
 
